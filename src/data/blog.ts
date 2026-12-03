@@ -3,6 +3,246 @@ import type { BlogPost } from "@/types";
 /** Starter articles. Edit freely or replace with a CMS source later. */
 export const posts: BlogPost[] = [
   {
+    slug: "technical-website-seo-audit-report",
+    title: "Technical Website SEO Audit Report: What Every Website Owner Should Know",
+    seoTitle: "Technical SEO Audit Report: A Guide for Website Owners",
+    excerpt: "A technical SEO audit checks whether search engines can reach, read and index your website. Learn the audit checks, Core Web Vitals targets, a sample report, an action plan and a 10-point owner's checklist.",
+    category: "Technical SEO",
+    date: "2026-11-30",
+    readingMinutes: 12,
+    author: "Paras Sangwan",
+    art: "steps",
+    deck: "A technical SEO audit checks whether search engines can reach, read and index your website, and whether visitors can use it comfortably. It is a health check for the machinery behind your content.",
+    tags: ["Technical SEO", "SEO Audit", "Core Web Vitals", "Google Search Console", "Indexing"],
+    citation: true,
+    note: "The main guidance comes from Google Search Central, web.dev and the HTTP Archive Web Almanac 2025. Other sources are linked beside the facts they support. Facts were researched on 30 November 2026. Search rules and tool prices change, so check them again before acting. All names and numbers in the sample audit are invented to show the format.",
+    summary: [
+      "Great articles and products cannot rank if Google cannot access them.",
+      "An audit should check in this order: access, status code, content, index settings, then the preferred (canonical) version.",
+      "To pass Core Web Vitals, LCP, INP and CLS must all be “good” at the 75th percentile.",
+      "A long list from a tool, or its “health score”, is not a plan. Fix by effect, pages affected and effort.",
+    ],
+    content: [
+      { toc: "What owners should know", heading: "What every website owner should know", paragraphs: [
+        "A technical SEO audit checks whether search engines can reach, read and index your website, and whether visitors can use it comfortably. It is a health check for the machinery behind your content. Great articles and products cannot rank if Google cannot access them.",
+        "Google's [minimum technical requirements](https://developers.google.com/search/docs/essentials/technical) are simple. Meeting them does not guarantee that a page will be indexed or ranked.",
+      ], list: [
+        "Googlebot, Google's crawler, is not blocked.",
+        "The page works and returns status code 200 (“OK”).",
+        "The page has content that can be indexed.",
+      ], subsections: [
+        { heading: "A good audit report answers four questions", paragraphs: [], list: [
+          "**What is broken?** The problem, in everyday words.",
+          "**Why does it matter?** The effect on search or visitors.",
+          "**How big is it?** The number of pages affected, with example addresses.",
+          "**Who fixes it, and when?** Priority, owner and re-test date.",
+        ] },
+      ], after: [
+        "**Suggested rhythm:** check Google Search Console monthly and crawl the whole site every three months. Audit again after a redesign, platform change or domain move. This is practical advice, not a Google rule.",
+      ] },
+      { toc: "How Google finds pages", heading: "How Google finds your pages", paragraphs: [
+        "Google works in [three stages](https://developers.google.com/search/docs/fundamentals/how-search-works), and a page can drop out at any of them. A page must be crawled and indexed before it can appear.",
+      ], timeline: [
+        { date: "Stage 1", title: "Crawl", text: "Google finds the URL, downloads and renders it." },
+        { date: "Stage 2", title: "Index", text: "It reads the page and picks one version of duplicates." },
+        { date: "Stage 3", title: "Serve", text: "It may show the page for a relevant search." },
+      ], after: [
+        "It follows that an audit should check in this order: access, status code, content, index settings, then the preferred (canonical) version.",
+      ] },
+      { toc: "Sample audit report", heading: "Sample audit report", paragraphs: [
+        "**All names and numbers in this section are invented to show the format.** The example is a small online shop at example.com. Its main problems are 8 server errors and 5 product pages hidden with noindex by mistake.",
+      ], chart: { caption: "Sample data: not every crawled URL should be indexed (fictional shop, 480 URLs crawled)", source: "Illustrative sample data, not a real website.", max: 400, bars: [
+        { label: "Indexable", value: 372 },
+        { label: "Redirected (301)", value: 38 },
+        { label: "Points to another canonical", value: 26 },
+        { label: "Not found (404)", value: 22 },
+        { label: "Set to noindex", value: 14 },
+        { label: "Server error (5xx)", value: 8 },
+      ] }, after: [
+        "Of the 372 indexable pages, 318 are indexed: 318 ÷ 372 = 85.5%. This is not an official score or a target. The redirected, canonicalised and noindexed addresses can be correct, so check each one before calling it an error.",
+      ], table: { caption: "Other findings in the sample (illustrative data).", head: ["Other finding in the sample", "Count", "Share"], rows: [
+        ["Indexable pages with no meta description", "96 of 372", "25.8%"],
+        ["Images missing an alt attribute", "140 of 900", "15.6%"],
+        ["Indexable pages sharing duplicate titles", "31 of 372", "8.3%"],
+      ] } },
+      { toc: "Example screens", heading: "Example screens", paragraphs: [
+        "These screens are mock-ups made for this guide. They are not captures of Google or any other real tool.",
+        "**Screen 1: the summary an owner should see first.** Audit summary for example.com, a sample online shop, crawl of 480 URLs.",
+      ], stats: [
+        { value: "480", label: "URLs crawled (all status codes)" },
+        { value: "372", label: "Indexable pages (200, allowed, preferred)" },
+        { value: "318", label: "Indexed (85.5% of indexable)" },
+        { value: "8", label: "Server errors (fix first)" },
+      ], table: { caption: "Illustrative example · sample data · not a real tool or website.", head: ["Priority", "Issue found", "Size"], rows: [
+        ["Critical", "Pages returning a server error (5xx)", "8 URLs"],
+        ["Critical", "Product pages set to noindex by mistake", "5 of 14 noindex pages"],
+        ["High", "Internal links pointing to 404 pages", "47 links, 22 broken URLs"],
+        ["High", "Mobile speed and layout fail targets", "LCP 3.4 s, CLS 0.18"],
+      ] } },
+      { toc: "Screen 2: indexing check", heading: "Screen 2: why pages are missing from the index", paragraphs: [
+        "Indexing check: 54 of 372 indexable pages are not indexed (318 are).",
+      ], table: { caption: "Illustrative example · sample data · not a real tool or website.", head: ["Reason", "Pages", "Next step"], rows: [
+        ["Crawled, not yet indexed", "31", "Improve thin or near-duplicate pages"],
+        ["Found, not yet crawled", "17", "Add internal links; check server"],
+        ["Google chose another canonical", "6", "Compare the two pages and align signals"],
+        ["Total", "54", ""],
+      ] }, after: [
+        "Example: URL https://www.example.com/shoes/blue-runner · Status: 200 OK · Robots tag: **noindex** ← remove if this product should appear in search.",
+      ] },
+      { toc: "Screen 3: mobile speed", heading: "Screen 3: a mobile speed result", paragraphs: [
+        "Mobile speed check for the home page. Real-visitor values at the 75th percentile (sample).",
+      ], stats: [
+        { value: "3.4 s", label: "LCP · loading — Needs improvement · target ≤ 2.5 s" },
+        { value: "180 ms", label: "INP · response — Good · target ≤ 200 ms" },
+        { value: "0.18", label: "CLS · stability — Needs improvement · target ≤ 0.1" },
+      ], table: { caption: "Result: does not pass. All three must be good. (Illustrative example.)", head: ["Likely cause to test", "Fix"], rows: [
+        ["Large banner image", "Compress, resize and load it early"],
+        ["Banner and ad slots without reserved space", "Set width and height or reserve space"],
+      ] } },
+      { toc: "The audit checks", heading: "The audit checks", paragraphs: [
+        "Start with anything that stops pages being found or indexed. Speed and polish come after.",
+      ], subsections: [
+        { heading: "1. Crawling: robots.txt and sitemap", paragraphs: [
+          "The file yoursite.com/robots.txt tells crawlers where they may go. It [does not keep a page out of Google](https://developers.google.com/search/docs/crawling-indexing/robots/intro): a blocked address can still be indexed from links. A simple example: “User-agent: * / Disallow: /cart/ / Sitemap: https://www.example.com/sitemap.xml”.",
+        ], list: [
+          "**Red flag:** “Disallow: /” under “User-agent: *” blocks compliant crawlers from the whole site.",
+          "**Red flag:** robots.txt returns a server error (5xx). Google [initially stops crawling](https://developers.google.com/search/docs/crawling-indexing/robots/robots_txt).",
+          "**Sitemap:** list the preferred, working pages you want indexed. Each file holds [up to 50,000 URLs or 50 MB uncompressed](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap). Google ignores the priority and changefreq fields.",
+        ] },
+        { heading: "2. Indexing: noindex and canonical tags", paragraphs: [
+          "<meta name=\"robots\" content=\"noindex\"> asks search engines not to index a page. A canonical tag, such as <link rel=\"canonical\" href=\"https://www.example.com/shoes/\">, names your preferred copy of duplicate pages.",
+        ], list: [
+          "**Check:** no important page carries noindex by mistake.",
+          "**Classic error:** blocking a page in robots.txt and adding noindex. Google [cannot see the noindex](https://developers.google.com/search/docs/crawling-indexing/block-indexing) on a page it may not crawl.",
+          "**Canonical:** use full addresses and [keep signals consistent](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls). Google treats it as a strong hint and may choose another page.",
+          "**In Search Console:** open [Page indexing](https://support.google.com/webmasters/answer/7440203). Not every address needs to be indexed. Focus on important pages.",
+        ] },
+      ] },
+      { toc: "Status codes and redirects", heading: "3. Status codes and redirects", paragraphs: [], table: { caption: "Common HTTP status codes in plain language.", head: ["Code", "Plain meaning", "What to do"], rows: [
+        ["200", "Page works", "Check it has real content. An empty or error page with 200 is a “soft 404”"],
+        ["301 or 308", "Moved permanently", "Use for permanent moves; link straight to the new address"],
+        ["302 or 307", "Moved temporarily", "Use only for temporary moves"],
+        ["404", "Not found", "Often fine for removed pages with no replacement; fix your links to it"],
+        ["429 or 5xx", "Too many requests or server error", "Fix urgently; Google slows its crawling"],
+      ] }, after: [
+        "Google's crawlers generally follow [up to 10 redirect hops](https://developers.google.com/search/docs/crawling-indexing/googlebot), with some differences by crawler. Aim for one.",
+      ] },
+      { toc: "Mobile, HTTPS, JavaScript", heading: "4. Mobile, HTTPS and JavaScript", paragraphs: [], list: [
+        "**Mobile:** Google [indexes the mobile version](https://developers.google.com/search/docs/crawling-indexing/mobile/mobile-sites-mobile-first-indexing) of your site. Keep the same content, headings, structured data and meta tags as on desktop.",
+        "**HTTPS:** check for [certificate errors, HTTP canonicals and HTTP addresses in the sitemap](https://support.google.com/webmasters/answer/10218660).",
+        "**JavaScript:** Google [can render it](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics), but links should be real <a href> links. Test that key content appears in the rendered page.",
+      ] },
+      { toc: "Site structure", heading: "5. Site structure and page basics", paragraphs: [], list: [
+        "Use [short, readable addresses](https://developers.google.com/search/docs/crawling-indexing/url-structure) with words and hyphens. Control endless filter or calendar addresses.",
+        "Link to every important page from at least one other page.",
+        "Give each page a clear, unique title and main heading.",
+        "Write useful meta descriptions for key pages.",
+        "Describe meaningful images with alt text. Decorative images can have empty alt text.",
+        "**Multi-language sites only:** each [hreflang](https://developers.google.com/search/docs/specialty/international/localized-versions) version should list itself and all the others, for example en-IN and hi-IN.",
+      ] },
+      { toc: "Structured data", heading: "6. Structured data", paragraphs: [
+        "Structured data is code that labels what a page contains, such as a product or article. Google [recommends the JSON-LD format](https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data). It must match visible content and never guarantees a special search result. Test it with the [Rich Results Test](https://search.google.com/test/rich-results).",
+        "**Update your old checklist:** FAQ rich results [stopped appearing on 7 May 2026](https://developers.google.com/search/updates), and HowTo results were removed in 2023. Don't add either markup expecting a Google rich result.",
+      ] },
+      { toc: "AI search features", heading: "7. AI search features", paragraphs: [
+        "Pages must be indexed and eligible to show a snippet to appear in AI Overviews or AI Mode. Google says [no special schema or AI text file is needed](https://developers.google.com/search/docs/appearance/ai-features), and Search does not use llms.txt.",
+      ], list: [
+        "Check the [Search generative AI setting](https://support.google.com/webmasters/) in Search Console, so your site is not excluded by accident.",
+        "Google-Extended in robots.txt [controls certain AI training and grounding uses](https://developers.google.com/search/docs/crawling-indexing/google-common-crawlers). It does not control inclusion in Google Search.",
+      ] },
+      { toc: "Core Web Vitals", heading: "Speed: Core Web Vitals", paragraphs: [
+        "Core Web Vitals measure loading, response and visual stability using [three metrics](https://web.dev/articles/vitals). To pass, all three must be “good” at the [75th percentile](https://web.dev/articles/defining-core-web-vitals-thresholds), checked separately for mobile and desktop. In simple terms, at least 75% of visits must meet each target.",
+      ], table: { caption: "Core Web Vitals thresholds.", head: ["Metric", "What the visitor feels", "Good", "Needs improvement", "Poor"], rows: [
+        ["LCP (Largest Contentful Paint)", "How soon the main content appears", "2.5 s or less", "Over 2.5 s to 4 s", "Over 4 s"],
+        ["INP (Interaction to Next Paint)", "How quickly the page responds", "200 ms or less", "Over 200 to 500 ms", "Over 500 ms"],
+        ["CLS (Cumulative Layout Shift)", "How much the page jumps around", "0.1 or less", "Over 0.1 to 0.25", "Over 0.25"],
+      ] } },
+      { toc: "CWV pass rates", heading: "Under half of sites passed Core Web Vitals on mobile in 2025", paragraphs: [
+        "Share of websites passing all three Core Web Vitals, by year.",
+      ], table: { caption: "HTTP Archive Web Almanac 2025, performance chapter · 2021–2025.", head: ["Year", "Mobile", "Desktop"], rows: [
+        ["2021", "32%", "41%"],
+        ["2022", "31%", "44%"],
+        ["2023", "36%", "48%"],
+        ["2024", "44%", "55%"],
+        ["2025", "48%", "56%"],
+      ] }, after: [
+        "Source: [Web Almanac 2025, performance](https://almanac.httparchive.org/en/2025/performance). Newer Chrome data for October 2026 shows [56.3% of origins (roughly, sites) passing](https://developer.chrome.com/docs/crux). It gives no device split there, so it is not added to the chart.",
+        "Google says Core Web Vitals are [used by its ranking systems](https://developers.google.com/search/docs/appearance/core-web-vitals), but good scores do not guarantee rankings. Speed can matter to sales too. In one [Vodafone A/B test published in 2021](https://web.dev/case-studies/vodafone), a version with 31% better LCP had 8% more sales. This is one company's result, not a promise for your site.",
+        "**Common fixes:** compress and correctly size images, load the main image early, trim heavy scripts and third-party tags, and reserve space for images and ads.",
+      ] },
+      { toc: "How the web handles basics", heading: "How the wider web handles the basics", paragraphs: [], chart: { caption: "About a third lack a meta description or canonical tag — share using each item, mobile, 2025", source: "HTTP Archive Web Almanac 2025, SEO chapter · mobile, July 2025 crawl.", max: 100, unit: "%", bars: [
+        { label: "Title tag", value: 98.5 },
+        { label: "Mobile viewport tag", value: 95.2 },
+        { label: "HTTPS", value: 91.5 },
+        { label: "Meta description", value: 67.2 },
+        { label: "Canonical tag", value: 67 },
+        { label: "Structured data", value: 50 },
+      ] }, after: [
+        "Source: [Web Almanac 2025, SEO](https://almanac.httparchive.org/en/2025/seo). These show only whether an item is used, not whether it is done well. Page samples can differ between measures.",
+      ] },
+      { toc: "Action plan", heading: "Action plan and report template", paragraphs: [
+        "Fix problems by their effect, the number of important pages affected and the effort needed. A long list from a tool, or its “health score”, is not a plan. The plan below continues the sample.",
+      ], table: { caption: "Sample action plan (illustrative data).", head: ["Priority", "Sample fix", "Owner", "Suggested timing", "How to prove it is fixed"], rows: [
+        ["Critical", "Fix 8 server errors", "Developer", "Now", "URLs load without 5xx errors"],
+        ["Critical", "Remove wrong noindex from 5 products", "SEO or developer", "Now", "Inspect the URLs in Search Console"],
+        ["High", "Update 47 links to 22 missing URLs; redirect those with a replacement", "Content and developer", "2 weeks", "Re-crawl shows no broken internal links"],
+        ["High", "Improve mobile LCP and CLS", "Developer", "30 days", "LCP 2.5 s or less and CLS 0.1 or less"],
+        ["Medium", "Link directly to final URLs; fix duplicate titles on 31 pages", "SEO and content", "60 days", "Re-crawl"],
+        ["Low", "Add missing meta descriptions and needed alt text", "Content", "90 days", "Review key pages first"],
+      ] }, after: [
+        "Real-visitor speed data covers [the previous 28 days](https://developer.chrome.com/docs/crux/methodology), so a speed fix takes time to show fully.",
+      ], subsections: [
+        { heading: "Copy this structure for your own report", paragraphs: [], list: [
+          "Summary: overall situation and the top three to five actions",
+          "Scope: website, audit date, tools and pages checked",
+          "Priority table",
+          "Findings: crawling, indexing, redirects and links, mobile and security, speed, page basics, structured data",
+          "For each finding: evidence, example URLs, effect and fix",
+          "Action plan: owner, due date, status and re-test result",
+        ] },
+      ] },
+      { toc: "Owner's checklist", heading: "Owner's 10-point checklist", paragraphs: [], list: [
+        "I have verified my site in Google Search Console and can access it myself.",
+        "Manual actions and Security issues show no unresolved problem.",
+        "My important pages are indexed.",
+        "robots.txt does not block important content.",
+        "No important page has noindex by mistake.",
+        "My sitemap lists the right, working pages.",
+        "HTTPS works without certificate warnings.",
+        "The mobile site shows the same key content as desktop.",
+        "I have checked Core Web Vitals on mobile and desktop.",
+        "Every serious problem has an owner and a re-test date.",
+      ] },
+      { toc: "Tools to use", heading: "Tools to use", paragraphs: [], table: { caption: "Free allowances and prices change; check before buying.", head: ["Tool", "What it helps you check", "Free allowance or price"], rows: [
+        ["[Google Search Console](https://search.google.com/search-console)", "Indexing, sitemaps, security, speed groups, search performance", "Start here for your own site"],
+        ["[PageSpeed Insights](https://pagespeed.web.dev/)", "Real-visitor data where available, plus a lab test", "Test a public page by its URL"],
+        ["[Lighthouse](https://developer.chrome.com/docs/lighthouse)", "Page-level lab checks", "Open source"],
+        ["[Rich Results Test](https://search.google.com/test/rich-results)", "Supported structured data", "Test a public URL or code"],
+        ["[Screaming Frog SEO Spider](https://www.screamingfrog.co.uk/seo-spider/)", "Crawls links, status codes and page tags", "Free up to 500 URLs per crawl; [paid from £169 to £199 per licence a year](https://www.screamingfrog.co.uk/seo-spider/pricing/), by number bought"],
+        ["[Ahrefs Webmaster Tools](https://ahrefs.com/webmaster-tools)", "Site audit and link data for verified sites", "Free, with 5,000 crawl credits per project a month"],
+        ["[Bing Webmaster Tools](https://www.bing.com/webmasters)", "Bing indexing and site scan", "Free"],
+      ] }, after: [
+        "A Lighthouse score above 90 is not the same as passing Core Web Vitals. A lab test simulates one visit, while the pass result uses real visitors. Remove the retired [Mobile-Friendly Test and Mobile Usability report](https://developers.google.com/search/blog/2023/12/mobile-friendly-test-retirement) from older templates.",
+        "**Questions to ask your SEO or developer:** Which important pages are affected? Can you show examples? What happens if we wait? How will we confirm the fix?",
+      ] },
+      { toc: "Glossary", heading: "Glossary and sources", paragraphs: [], table: { caption: "Plain-language glossary.", head: ["Term", "Plain meaning"], rows: [
+        ["Crawl", "A search engine visiting and downloading a page"],
+        ["Render", "Building the page as a browser would, including running JavaScript"],
+        ["Index", "The search engine's store of pages it can show"],
+        ["Canonical", "The preferred version among duplicate pages"],
+        ["Status code", "The number a server sends back to say what happened"],
+        ["URL", "The web address of a page or file"],
+      ] }, after: [
+        "The main guidance comes from [Google Search Central](https://developers.google.com/search), [web.dev](https://web.dev/) and the [HTTP Archive Web Almanac 2025](https://almanac.httparchive.org/en/2025/). Other sources are linked beside the facts they support. Facts were researched on 30 November 2026. Search rules and tool prices change, so check them again before acting.",
+      ] },
+    ],
+    sources: [
+      { label: "Google Search Central", url: "https://developers.google.com/search" },
+      { label: "web.dev — Core Web Vitals", url: "https://web.dev/articles/vitals" },
+      { label: "HTTP Archive Web Almanac 2025", url: "https://almanac.httparchive.org/en/2025/" },
+    ],
+  },
+  {
     slug: "ui-design-trends-2026-2027",
     title: "UI Design Trends in 2026–2027: From Agentic Interfaces to Adaptive, Spatial and Sustainable UX",
     seoTitle: "UI Design Trends 2026–2027: Agentic, Adaptive & Spatial UX",
