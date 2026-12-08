@@ -429,7 +429,7 @@ export default async function BlogPostPage({ params }: Props) {
                       {post.sources.map((src) => (
                         <li key={src.url}>
                           {src.label}
-                          <a href={src.url} target="_blank" rel="noopener" className="mt-1 block break-all font-mono text-xs text-lime hover:underline">{src.url.replace(/^https?:\/\/(www\.)?/, "")}</a>
+                          <span className="mt-1 block break-all font-mono text-xs text-muted">{src.url.replace(/^https?:\/\/(www\.)?/, "")}</span>
                         </li>
                       ))}
                     </ol>
