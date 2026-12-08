@@ -78,6 +78,53 @@ export function CoverArt({
             <path d="M60 190 L120 160 L180 125 L245 92 L305 55 L350 40" fill="none" stroke="#B7F36B" strokeWidth="3" strokeLinecap="round" />
           </>
         )}
+        {variant === "skyline" && (
+          <>
+            <circle cx="332" cy="54" r="22" fill="#7055F7" fillOpacity="0.45" />
+            <circle cx="332" cy="54" r="12" fill="#B7F36B" fillOpacity="0.9" />
+            <polyline
+              points="18,176 76,154 134,158 192,114 250,98 308,62 384,32"
+              fill="none"
+              stroke={`url(#l-${variant})`}
+              strokeWidth="3.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            {[
+              [76, 154],
+              [192, 114],
+              [308, 62],
+              [384, 32],
+            ].map(([cx, cy], i) => (
+              <circle key={i} cx={cx} cy={cy} r="4.5" fill="#B7F36B" />
+            ))}
+            <g fill="#7055F7" fillOpacity="0.32">
+              <rect x="14" y="176" width="24" height="84" rx="2" />
+              <rect x="42" y="156" width="20" height="104" rx="2" />
+              <rect x="66" y="186" width="28" height="74" rx="2" />
+              <rect x="98" y="164" width="22" height="96" rx="2" />
+              <rect x="124" y="146" width="20" height="114" rx="2" />
+              <rect x="154" y="136" width="14" height="124" rx="2" />
+              <rect x="172" y="126" width="14" height="134" rx="2" />
+              <rect x="190" y="136" width="14" height="124" rx="2" />
+              <path d="M148 136 H210 L204 128 H154 Z" fill="#8F7BFF" fillOpacity="0.55" />
+              <rect x="220" y="168" width="24" height="92" rx="2" />
+              <rect x="248" y="126" width="22" height="134" rx="2" />
+              <rect x="274" y="154" width="26" height="106" rx="2" />
+              <rect x="304" y="176" width="22" height="84" rx="2" />
+              <rect x="330" y="144" width="20" height="116" rx="2" />
+              <rect x="354" y="172" width="34" height="88" rx="2" />
+            </g>
+            <g fill="#B7F36B" fillOpacity="0.55">
+              <rect x="20" y="190" width="4" height="4" />
+              <rect x="48" y="174" width="4" height="4" />
+              <rect x="255" y="144" width="4" height="4" />
+              <rect x="261" y="166" width="4" height="4" />
+              <rect x="336" y="162" width="4" height="4" />
+            </g>
+            <path d="M0 240 Q50 230 100 240 T200 240 T300 240 T400 240 V260 H0 Z" fill="#7055F7" fillOpacity="0.22" />
+          </>
+        )}
       </svg>
     </div>
   );

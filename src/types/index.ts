@@ -99,7 +99,54 @@ export interface BlogPost {
     table?: { caption: string; head: string[]; rows: string[][] };
     timeline?: { date: string; title: string; text: string }[];
     stats?: { value: string; label: string }[];
-    chart?: { caption: string; source: string; max: number; unit?: string; bars: { label: string; value: number }[] };
+    chart?: {
+      caption: string;
+      source: string;
+      max: number;
+      min?: number;
+      unit?: string;
+      benchmark?: { value: number; label: string };
+      legend?: { label: string; tone?: "lime" | "violet" | "muted" }[];
+      bars: {
+        label: string;
+        value: number;
+        displayValue?: string;
+        group?: string;
+        tone?: "lime" | "violet" | "muted";
+      }[];
+    };
+    formula?: { expression: string; note?: string };
+    comparison?: {
+      caption: string;
+      source: string;
+      before: {
+        badge: string;
+        headline: string;
+        sub?: string;
+        items: string[];
+        cta: string;
+        note: string;
+      };
+      after: {
+        badge: string;
+        headline: string;
+        sub?: string;
+        items: string[];
+        cta: string;
+        note: string;
+      };
+    };
+    loop?: {
+      caption: string;
+      source: string;
+      footer: string;
+      steps: { step: string; title: string; detail: string; highlight?: boolean }[];
+    };
+    callout?: { title: string; text: string };
+    diagram?: {
+      columns: { title: string; items: string[]; outcome: string }[];
+      footer: string;
+    };
     practices?: { term: string; text: string }[];
     pills?: string[];
     after?: string[];
@@ -115,4 +162,4 @@ export interface BlogPost {
   sources?: { label: string; url: string }[];
 }
 
-export type ArtVariant = "orbit" | "bars" | "waves" | "grid" | "rings" | "steps";
+export type ArtVariant = "orbit" | "bars" | "waves" | "grid" | "rings" | "steps" | "skyline";

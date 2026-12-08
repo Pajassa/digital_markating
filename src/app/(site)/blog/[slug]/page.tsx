@@ -41,8 +41,15 @@ function Rich({ text }: { text: string }) {
 }
 
 function Paras({ items }: { items: string[] }) {
+  if (items.length === 0) return null;
   return <div className="space-y-5">{items.map((p) => <p key={p}><Rich text={p} /></p>)}</div>;
 }
+
+const barToneClass = {
+  lime: "bg-lime",
+  violet: "bg-violet-soft",
+  muted: "bg-white/35",
+} as const;
 
 function List({ items }: { items: string[] }) {
   return (
@@ -154,7 +161,7 @@ export default async function BlogPostPage({ params }: Props) {
                       </ol>
                     )}
                     {block.stats && (
-                      <ul className="mt-6 grid gap-3 sm:grid-cols-3">
+                      <ul className={block.stats.length === 4 ? "mt-6 grid gap-3 sm:grid-cols-2" : "mt-6 grid gap-3 sm:grid-cols-3"}>
                         {block.stats.map((st) => (
                           <li key={st.label} className="rounded-2xl border border-line bg-ink-2 p-5">
                             <strong className="block font-display text-4xl font-semibold leading-none tracking-tight text-lime tabular-nums">{st.value}</strong>
@@ -163,20 +170,174 @@ export default async function BlogPostPage({ params }: Props) {
                         ))}
                       </ul>
                     )}
-                    {block.chart && (
+                    {block.chart && (() => {
+                      const chart = block.chart;
+                      const unit = chart.unit ?? "%";
+                      const diverging = chart.min !== undefined && chart.min < 0;
+                      const absMax = diverging ? Math.max(Math.abs(chart.min!), Math.abs(chart.max)) : chart.max;
+                      return (
+                        <figure className="mt-6 rounded-2xl border border-line bg-ink-2 p-6">
+                          <figcaption className="mb-4 font-display text-lg font-semibold text-white">{chart.caption}</figcaption>
+                          {chart.legend && (
+                            <div className="mb-4 flex flex-wrap gap-x-5 gap-y-1 text-xs text-muted">
+                              {chart.legend.map((item) => (
+                                <span key={item.label} className="inline-flex items-center gap-2">
+                                  <span aria-hidden className={`inline-block size-2.5 rounded-sm ${barToneClass[item.tone ?? "lime"]}`} />
+                                  {item.label}
+                                </span>
+                              ))}
+                            </div>
+                          )}
+                          <ul className="relative space-y-4">
+                            {chart.benchmark && !diverging && (
+                              <div
+                                aria-hidden
+                                className="pointer-events-none absolute inset-y-0 z-10 mr-[76px] left-0 right-0"
+                              >
+                                <div
+                                  className="h-full border-l border-dashed border-white/40"
+                                  style={{ marginLeft: `${(chart.benchmark.value / chart.max) * 100}%` }}
+                                />
+                              </div>
+                            )}
+                            {chart.bars.map((b, bi) => {
+                              const prevGroup = bi > 0 ? chart.bars[bi - 1]?.group : undefined;
+                              const showGroup = b.group && b.group !== prevGroup;
+                              const fillClass = barToneClass[b.tone ?? (b.value < 0 ? "violet" : "lime")];
+                              const labelValue = b.displayValue ?? `${b.value}${unit}`;
+                              return (
+                                <li key={`${b.group ?? ""}-${b.label}`} className="space-y-1.5">
+                                  {showGroup && (
+                                    <p className={`${bi > 0 ? "pt-2" : ""} font-mono text-xs uppercase tracking-wider text-muted`}>{b.group}</p>
+                                  )}
+                                  <div className="grid grid-cols-[minmax(0,1fr)_64px] items-center gap-x-3 gap-y-1">
+                                    <span className="col-span-2 text-sm leading-snug">{b.label}</span>
+                                    {diverging ? (
+                                      <span className="grid h-5 grid-cols-2 overflow-hidden rounded bg-white/5">
+                                        <span className="flex justify-end border-r border-white/25">
+                                          {b.value < 0 && (
+                                            <span className={`block h-full rounded-l ${fillClass}`} style={{ width: `${(Math.abs(b.value) / absMax) * 100}%` }} />
+                                          )}
+                                        </span>
+                                        <span className="flex justify-start">
+                                          {b.value >= 0 && (
+                                            <span className={`block h-full rounded-r ${fillClass}`} style={{ width: `${(b.value / absMax) * 100}%` }} />
+                                          )}
+                                        </span>
+                                      </span>
+                                    ) : (
+                                      <span className="h-5 overflow-hidden rounded bg-white/5">
+                                        <span className={`block h-full rounded ${fillClass}`} style={{ width: `${(b.value / chart.max) * 100}%` }} />
+                                      </span>
+                                    )}
+                                    <span className="text-right font-mono text-sm font-medium text-white tabular-nums">{labelValue}</span>
+                                  </div>
+                                </li>
+                              );
+                            })}
+                          </ul>
+                          <div aria-hidden className="mt-2 mr-[76px] flex justify-between font-mono text-[11px] text-muted">
+                            {diverging ? (
+                              <>
+                                <span>−{absMax}{unit}</span>
+                                <span>0{unit}</span>
+                                <span>+{absMax}{unit}</span>
+                              </>
+                            ) : (
+                              <>
+                                <span>0{unit}</span>
+                                <span>{chart.max / 2}{unit}</span>
+                                <span>{chart.max}{unit}</span>
+                              </>
+                            )}
+                          </div>
+                          {chart.benchmark && (
+                            <p className="mt-2 font-mono text-xs text-white/80">Dashed benchmark: {chart.benchmark.label}</p>
+                          )}
+                          <p className="mt-4 text-xs text-muted">{chart.source}</p>
+                        </figure>
+                      );
+                    })()}
+                    {block.formula && (
+                      <div className="mt-6 rounded-2xl border border-line bg-ink-2 p-5 sm:p-6">
+                        <p className="font-mono text-base font-medium text-lime sm:text-lg">{block.formula.expression}</p>
+                        {block.formula.note && <p className="mt-2 text-sm text-muted">{block.formula.note}</p>}
+                      </div>
+                    )}
+                    {block.comparison && (
                       <figure className="mt-6 rounded-2xl border border-line bg-ink-2 p-6">
-                        <figcaption className="mb-5 font-display text-lg font-semibold text-white">{block.chart.caption}</figcaption>
-                        <ul className="space-y-4">
-                          {block.chart.bars.map((b) => (
-                            <li key={b.label} className="grid grid-cols-[minmax(0,1fr)_48px] items-center gap-x-3 gap-y-1">
-                              <span className="col-span-2 text-sm leading-snug">{b.label}</span>
-                              <span className="h-5 overflow-hidden rounded bg-white/5"><span className="block h-full rounded bg-lime" style={{ width: `${(b.value / block.chart!.max) * 100}%` }} /></span>
-                              <span className="text-right font-mono text-sm font-medium text-white tabular-nums">{b.value}{block.chart!.unit ?? "%"}</span>
+                        <figcaption className="mb-5 font-display text-lg font-semibold text-white">{block.comparison.caption}</figcaption>
+                        <div className="grid gap-4 md:grid-cols-2">
+                          <div className="flex flex-col justify-between rounded-xl border border-line bg-ink p-4">
+                            <div>
+                              <span className="inline-block rounded-full border border-white/15 bg-white/5 px-2.5 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-muted">
+                                {block.comparison.before.badge}
+                              </span>
+                              <p className="mt-3 font-display text-base font-semibold text-white/90">{block.comparison.before.headline}</p>
+                              {block.comparison.before.sub && <p className="mt-1 text-xs text-muted">{block.comparison.before.sub}</p>}
+                              <ul className="mt-3 space-y-1.5">
+                                {block.comparison.before.items.map((item) => (
+                                  <li key={item} className="rounded-lg border border-line bg-ink-2 px-3 py-1.5 text-xs text-muted">
+                                    {item}
+                                  </li>
+                                ))}
+                              </ul>
+                              <div className="mt-3 rounded-lg border border-line bg-white/5 px-3 py-2 text-center font-mono text-xs text-white/70">
+                                {block.comparison.before.cta}
+                              </div>
+                            </div>
+                            <p className="mt-3 border-t border-line pt-2.5 text-xs text-muted">{block.comparison.before.note}</p>
+                          </div>
+                          <div className="flex flex-col justify-between rounded-xl border border-lime/40 bg-ink p-4">
+                            <div>
+                              <span className="inline-block rounded-full bg-lime px-2.5 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-ink">
+                                {block.comparison.after.badge}
+                              </span>
+                              <p className="mt-3 font-display text-base font-semibold text-white">{block.comparison.after.headline}</p>
+                              {block.comparison.after.sub && <p className="mt-1 text-xs text-white/75">{block.comparison.after.sub}</p>}
+                              <ul className="mt-3 space-y-1.5">
+                                {block.comparison.after.items.map((item) => (
+                                  <li key={item} className="rounded-lg border border-lime/25 bg-ink-2 px-3 py-1.5 text-xs text-white/90">
+                                    {item}
+                                  </li>
+                                ))}
+                              </ul>
+                              <div className="mt-3 rounded-lg bg-lime px-3 py-2 text-center font-display text-xs font-semibold text-ink">
+                                {block.comparison.after.cta}
+                              </div>
+                            </div>
+                            <p className="mt-3 border-t border-line pt-2.5 text-xs text-lime">{block.comparison.after.note}</p>
+                          </div>
+                        </div>
+                        <p className="mt-4 text-xs text-muted">{block.comparison.source}</p>
+                      </figure>
+                    )}
+                    {block.loop && (
+                      <figure className="mt-6 rounded-2xl border border-line bg-ink-2 p-6">
+                        <figcaption className="mb-5 font-display text-lg font-semibold text-white">{block.loop.caption}</figcaption>
+                        <ol className="grid gap-3 sm:grid-cols-3">
+                          {block.loop.steps.map((st) => (
+                            <li
+                              key={st.step}
+                              className={
+                                st.highlight
+                                  ? "rounded-xl border border-lime/50 bg-lime/10 p-4"
+                                  : "rounded-xl border border-line bg-ink p-4"
+                              }
+                            >
+                              <span className="font-mono text-xs font-semibold uppercase tracking-wider text-lime">{st.step}</span>
+                              <p className="mt-1 font-display text-base font-semibold text-white">{st.title}</p>
+                              <p className="mt-1.5 text-sm leading-snug text-white/80">{st.detail}</p>
                             </li>
                           ))}
-                        </ul>
-                        <div aria-hidden className="mt-2 mr-[60px] flex justify-between font-mono text-[11px] text-muted"><span>0{block.chart.unit ?? "%"}</span><span>{block.chart.max / 2}{block.chart.unit ?? "%"}</span><span>{block.chart.max}{block.chart.unit ?? "%"}</span></div>
-                        <p className="mt-4 text-xs text-muted">{block.chart.source}</p>
+                        </ol>
+                        <div className="mt-4 flex flex-col items-center">
+                          <div aria-hidden className="h-4 w-px bg-violet-soft/60" />
+                          <p className="rounded-full border border-violet/50 bg-violet/20 px-4 py-1.5 font-display text-xs font-semibold text-white">
+                            {block.loop.footer}
+                          </p>
+                        </div>
+                        <p className="mt-4 text-xs text-muted">{block.loop.source}</p>
                       </figure>
                     )}
                     {block.practices && (
@@ -214,6 +375,37 @@ export default async function BlogPostPage({ params }: Props) {
                       </div>
                     )}
                     {block.after && <div className="mt-5"><Paras items={block.after} /></div>}
+                    {block.diagram && (
+                      <figure className="mt-6 rounded-2xl border border-line bg-ink-2 p-6">
+                        <div className="grid gap-4 sm:grid-cols-3">
+                          {block.diagram.columns.map((col) => (
+                            <div key={col.title} className="flex flex-col justify-between rounded-xl border border-line bg-ink p-4">
+                              <div>
+                                <p className="font-display text-base font-semibold text-white">{col.title}</p>
+                                <ul className="mt-3 space-y-1.5 text-sm leading-snug text-white/80">
+                                  {col.items.map((item) => (
+                                    <li key={item}>{item}</li>
+                                  ))}
+                                </ul>
+                              </div>
+                              <p className="mt-4 border-t border-line pt-2.5 font-mono text-xs text-lime">{col.outcome}</p>
+                            </div>
+                          ))}
+                        </div>
+                        <div className="mt-4 flex flex-col items-center">
+                          <div aria-hidden className="h-4 w-px bg-violet-soft/60" />
+                          <figcaption className="rounded-full border border-violet/50 bg-violet/20 px-4 py-1.5 font-display text-sm font-semibold text-white">
+                            {block.diagram.footer}
+                          </figcaption>
+                        </div>
+                      </figure>
+                    )}
+                    {block.callout && (
+                      <aside className="mt-6 rounded-r-2xl border border-line border-l-4 border-l-lime bg-ink-2 p-6 text-base leading-relaxed">
+                        <p className="font-display text-base font-semibold text-white">{block.callout.title}</p>
+                        <p className="mt-1.5 text-white/85"><Rich text={block.callout.text} /></p>
+                      </aside>
+                    )}
                   </section>
                 ))}
                 {post.faqs && (
