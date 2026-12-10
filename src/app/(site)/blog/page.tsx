@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { posts } from "@/data/blog";
@@ -30,7 +31,11 @@ export default function BlogPage() {
           <Reveal>
             <article className="group relative grid overflow-hidden rounded-[28px] bg-white shadow-[0_24px_60px_-40px_rgba(23,25,35,0.4)] lg:grid-cols-2">
               <div className="relative min-h-[260px] overflow-hidden">
-                <CoverArt variant={featured.art} label={`Featured illustration for “${featured.title}”`} className="absolute inset-0 transition-transform duration-700 group-hover:scale-105" />
+                {featured.coverImage ? (
+                  <Image src={featured.coverImage.src} alt={featured.coverImage.alt} fill unoptimized={featured.coverImage.src.endsWith(".svg")} className="object-cover transition-transform duration-700 group-hover:scale-105" />
+                ) : (
+                  <CoverArt variant={featured.art} label={`Featured illustration for “${featured.title}”`} className="absolute inset-0 transition-transform duration-700 group-hover:scale-105" />
+                )}
               </div>
               <div className="flex flex-col p-8 sm:p-12">
                 <p className="font-mono text-xs text-[#6b7086]">

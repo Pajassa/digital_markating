@@ -88,6 +88,7 @@ export interface BlogPost {
   readingMinutes: number;
   author: string;
   art: ArtVariant;
+  coverImage?: { src: string; alt: string };
   /** Paragraph and list text may contain inline links written as [label](/path or https://...) and **bold**. */
   content: {
     heading?: string;
@@ -99,6 +100,7 @@ export interface BlogPost {
     table?: { caption: string; head: string[]; rows: string[][] };
     timeline?: { date: string; title: string; text: string }[];
     stats?: { value: string; label: string }[];
+    image?: { src: string; alt: string; caption?: string; width?: number; height?: number };
     chart?: {
       caption: string;
       source: string;

@@ -16,6 +16,11 @@ const nextConfig: NextConfig = {
         destination: "https://tesoap.com/:path*",
         permanent: true,
       },
+      {
+        source: "/blog/singapore-marketing-trends-2027",
+        destination: "/blog/digital-marketing-trends-in-singapore-2027",
+        permanent: true,
+      },
     ];
   },
   async headers() {

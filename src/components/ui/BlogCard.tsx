@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import type { BlogPost } from "@/types";
@@ -15,7 +16,11 @@ export function BlogCard({ post, tone = "light", className }: { post: BlogPost; 
       )}
     >
       <div className="relative aspect-[16/10] overflow-hidden">
-        <CoverArt variant={post.art} label={`Featured illustration for “${post.title}”`} className="absolute inset-0 transition-transform duration-700 group-hover:scale-105" />
+        {post.coverImage ? (
+          <Image src={post.coverImage.src} alt={post.coverImage.alt} fill unoptimized={post.coverImage.src.endsWith(".svg")} className="object-cover transition-transform duration-700 group-hover:scale-105" />
+        ) : (
+          <CoverArt variant={post.art} label={`Featured illustration for “${post.title}”`} className="absolute inset-0 transition-transform duration-700 group-hover:scale-105" />
+        )}
         <span className="absolute left-4 top-4 rounded-full bg-lime px-3 py-1 text-xs font-medium text-ink">{post.category}</span>
       </div>
       <div className="flex flex-1 flex-col p-6">

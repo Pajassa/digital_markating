@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { posts, getPost } from "@/data/blog";
@@ -107,7 +108,19 @@ export default async function BlogPostPage({ params }: Props) {
           </div>
         </header>
         <div className="container-x max-w-5xl">
-          <CoverArt variant={post.art} label={`Featured illustration for “${post.title}”`} className="aspect-[21/9] rounded-[28px]" />
+          {post.coverImage ? (
+            <Image
+              src={post.coverImage.src}
+              alt={post.coverImage.alt}
+              width={1000}
+              height={429}
+              priority
+              unoptimized={post.coverImage.src.endsWith(".svg")}
+              className="aspect-[21/9] w-full rounded-[28px] border border-line object-cover"
+            />
+          ) : (
+            <CoverArt variant={post.art} label={`Featured illustration for “${post.title}”`} className="aspect-[21/9] rounded-[28px]" />
+          )}
         </div>
         <div className="container-x max-w-[1320px] py-12 sm:py-16">
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-line pb-6">
@@ -170,6 +183,21 @@ export default async function BlogPostPage({ params }: Props) {
                         ))}
                       </ul>
                     )}
+                    {block.image && (
+                      <figure className="mt-6 overflow-hidden rounded-2xl border border-line bg-ink-2">
+                        <Image
+                          src={block.image.src}
+                          alt={block.image.alt}
+                          width={block.image.width ?? 1000}
+                          height={block.image.height ?? 563}
+                          unoptimized={block.image.src.endsWith(".svg")}
+                          className="h-auto w-full object-cover"
+                        />
+                        {block.image.caption && (
+                          <figcaption className="border-t border-line px-5 py-3 text-xs text-muted">{block.image.caption}</figcaption>
+                        )}
+                      </figure>
+                    )}
                     {block.chart && (() => {
                       const chart = block.chart;
                       const unit = chart.unit ?? "%";
@@ -210,7 +238,7 @@ export default async function BlogPostPage({ params }: Props) {
                                   {showGroup && (
                                     <p className={`${bi > 0 ? "pt-2" : ""} font-mono text-xs uppercase tracking-wider text-muted`}>{b.group}</p>
                                   )}
-                                  <div className="grid grid-cols-[minmax(0,1fr)_64px] items-center gap-x-3 gap-y-1">
+                                  <div className="grid grid-cols-[minmax(0,1fr)_minmax(64px,auto)] items-center gap-x-3 gap-y-1">
                                     <span className="col-span-2 text-sm leading-snug">{b.label}</span>
                                     {diverging ? (
                                       <span className="grid h-5 grid-cols-2 overflow-hidden rounded bg-white/5">
@@ -456,7 +484,11 @@ export default async function BlogPostPage({ params }: Props) {
                 {latest.map((p) => (
                   <li key={p.slug}>
                     <Link href={`/blog/${p.slug}`} className="group flex gap-4 rounded-2xl border border-line bg-ink-2 p-3 transition-colors hover:border-violet/60">
-                      <CoverArt variant={p.art} label={`Thumbnail for “${p.title}”`} className="aspect-square w-20 shrink-0 rounded-xl" />
+                      {p.coverImage ? (
+                        <Image src={p.coverImage.src} alt={p.coverImage.alt} width={80} height={80} unoptimized={p.coverImage.src.endsWith(".svg")} className="size-20 shrink-0 rounded-xl object-cover" />
+                      ) : (
+                        <CoverArt variant={p.art} label={`Thumbnail for “${p.title}”`} className="aspect-square w-20 shrink-0 rounded-xl" />
+                      )}
                       <span className="min-w-0">
                         <span className="font-mono text-[11px] text-lime">{p.category}</span>
                         <span className="mt-1 block font-medium leading-snug group-hover:text-violet-soft">{p.title}</span>
