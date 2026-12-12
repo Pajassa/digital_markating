@@ -1,7 +1,9 @@
 import type { BlogPost } from "@/types";
+import { chooseDigitalMarketingAgency } from "./choose-digital-marketing-agency";
 
 /** Starter articles. Edit freely or replace with a CMS source later. */
 export const posts: BlogPost[] = [
+  chooseDigitalMarketingAgency,
   {
     slug: "seo-cost-in-singapore-in-2027",
     title: "How Much Does SEO Cost in Singapore in 2027?",
