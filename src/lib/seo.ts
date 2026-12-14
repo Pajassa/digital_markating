@@ -101,13 +101,13 @@ export const faqSchema =(faqs: { question: string; answer: string }[]) => ({
   })),
 });
 
-export const articleSchema = (a: { title: string; description: string; path: string; date: string; author: string }) => ({
+export const articleSchema = (a: { title: string; description: string; path: string; date: string; author: string; authorType?: "Person" | "Organization" }) => ({
   "@context": "https://schema.org",
   "@type": "Article",
   headline: a.title,
   description: a.description,
   datePublished: a.date,
-  author: { "@type": "Organization", name: a.author },
+  author: { "@type": a.authorType ?? "Organization", name: a.author },
   publisher: { "@type": "Organization", name: siteConfig.name },
   mainEntityOfPage: absoluteUrl(a.path),
 });

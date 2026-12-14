@@ -32,7 +32,7 @@ export default function BlogPage() {
             <article className="group relative grid overflow-hidden rounded-[28px] bg-white shadow-[0_24px_60px_-40px_rgba(23,25,35,0.4)] lg:grid-cols-2">
               <div className="relative min-h-[260px] overflow-hidden">
                 {featured.coverImage ? (
-                  <Image src={featured.coverImage.src} alt={featured.coverImage.alt} fill unoptimized={featured.coverImage.src.endsWith(".svg")} className="object-cover transition-transform duration-700 group-hover:scale-105" />
+                  <Image src={featured.coverImage.src} alt={featured.coverImage.alt} fill sizes="(max-width: 1024px) 100vw, 50vw" unoptimized={featured.coverImage.src.endsWith(".svg")} className={featured.coverImage.width ? "bg-ink object-contain" : "object-cover transition-transform duration-700 group-hover:scale-105"} />
                 ) : (
                   <CoverArt variant={featured.art} label={`Featured illustration for “${featured.title}”`} className="absolute inset-0 transition-transform duration-700 group-hover:scale-105" />
                 )}

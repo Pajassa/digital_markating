@@ -74,6 +74,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!p) return {};
   const title = p.seoTitle ?? p.title;
   const meta = buildMetadata({ title, description: p.excerpt, path: `/blog/${p.slug}`, type: "article", publishedTime: p.date });
+  if (p.coverImage?.width && p.coverImage.height) {
+    const image = { url: absoluteUrl(p.coverImage.src), width: p.coverImage.width, height: p.coverImage.height, alt: p.coverImage.alt };
+    meta.openGraph = { ...meta.openGraph, images: [image] };
+    meta.twitter = { ...meta.twitter, images: [image.url] };
+  }
   // Long headlines would be truncated in search results once " | Tesoap Lab" is appended — drop the suffix for those.
   return title.length > 47 ? { ...meta, title: { absolute: title } } : meta;
 }
@@ -112,11 +117,12 @@ export default async function BlogPostPage({ params }: Props) {
             <Image
               src={post.coverImage.src}
               alt={post.coverImage.alt}
-              width={1000}
-              height={429}
-              priority
+              width={post.coverImage.width ?? 1000}
+              height={post.coverImage.height ?? 429}
+              preload
+              sizes="(max-width: 1024px) 100vw, 1024px"
               unoptimized={post.coverImage.src.endsWith(".svg")}
-              className="aspect-[21/9] w-full rounded-[28px] border border-line object-cover"
+              className={post.coverImage.width ? "h-auto w-full rounded-[28px] border border-line" : "aspect-[21/9] w-full rounded-[28px] border border-line object-cover"}
             />
           ) : (
             <CoverArt variant={post.art} label={`Featured illustration for “${post.title}”`} className="aspect-[21/9] rounded-[28px]" />
@@ -190,9 +196,15 @@ export default async function BlogPostPage({ params }: Props) {
                           alt={block.image.alt}
                           width={block.image.width ?? 1000}
                           height={block.image.height ?? 563}
+                          sizes="(max-width: 1024px) 100vw, (max-width: 1280px) 65vw, 600px"
                           unoptimized={block.image.src.endsWith(".svg")}
                           className="h-auto w-full object-cover"
                         />
+                        {block.image.expandable && (
+                          <a href={block.image.src} target="_blank" rel="noopener noreferrer" className="block px-5 pt-3 text-sm font-medium text-lime underline underline-offset-4">
+                            View full-size image<span className="sr-only">: {block.image.alt} (opens in a new tab)</span>
+                          </a>
+                        )}
                         {block.image.caption && (
                           <figcaption className="border-t border-line px-5 py-3 text-xs text-muted">{block.image.caption}</figcaption>
                         )}
@@ -512,7 +524,7 @@ export default async function BlogPostPage({ params }: Props) {
         </div>
       </section>
       <FinalCTA />
-      <JsonLd data={articleSchema({ title: post.title, description: post.excerpt, path, date: post.date, author: post.author })} />
+      <JsonLd data={articleSchema({ title: post.title, description: post.excerpt, path, date: post.date, author: post.author, authorType: post.authorType })} />
       {post.faqs && <JsonLd data={faqSchema(post.faqs)} />}
     </>
   );

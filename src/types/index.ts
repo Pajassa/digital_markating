@@ -87,8 +87,9 @@ export interface BlogPost {
   date: string;
   readingMinutes: number;
   author: string;
+  authorType?: "Person" | "Organization";
   art: ArtVariant;
-  coverImage?: { src: string; alt: string };
+  coverImage?: { src: string; alt: string; width?: number; height?: number };
   /** Paragraph and list text may contain inline links written as [label](/path or https://...) and **bold**. */
   content: {
     heading?: string;
@@ -100,7 +101,7 @@ export interface BlogPost {
     table?: { caption: string; head: string[]; rows: string[][] };
     timeline?: { date: string; title: string; text: string }[];
     stats?: { value: string; label: string }[];
-    image?: { src: string; alt: string; caption?: string; width?: number; height?: number };
+    image?: { src: string; alt: string; caption?: string; width?: number; height?: number; expandable?: boolean };
     chart?: {
       caption: string;
       source: string;

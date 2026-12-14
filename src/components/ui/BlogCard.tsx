@@ -17,7 +17,7 @@ export function BlogCard({ post, tone = "light", className }: { post: BlogPost; 
     >
       <div className="relative aspect-[16/10] overflow-hidden">
         {post.coverImage ? (
-          <Image src={post.coverImage.src} alt={post.coverImage.alt} fill unoptimized={post.coverImage.src.endsWith(".svg")} className="object-cover transition-transform duration-700 group-hover:scale-105" />
+          <Image src={post.coverImage.src} alt={post.coverImage.alt} fill sizes="(max-width: 768px) 100vw, 33vw" unoptimized={post.coverImage.src.endsWith(".svg")} className={post.coverImage.width ? "bg-ink object-contain" : "object-cover transition-transform duration-700 group-hover:scale-105"} />
         ) : (
           <CoverArt variant={post.art} label={`Featured illustration for “${post.title}”`} className="absolute inset-0 transition-transform duration-700 group-hover:scale-105" />
         )}
