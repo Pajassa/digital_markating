@@ -1,9 +1,11 @@
 import type { BlogPost } from "@/types";
 import { chooseDigitalMarketingAgency } from "./choose-digital-marketing-agency";
 import { landingPageOptimizationSingapore } from "./landing-page-optimization-singapore";
+import { emailMarketingMumbai2027 } from "./email-marketing-mumbai-2027";
 
 /** Starter articles. Edit freely or replace with a CMS source later. */
 export const posts: BlogPost[] = [
+  emailMarketingMumbai2027,
   landingPageOptimizationSingapore,
   chooseDigitalMarketingAgency,
   {

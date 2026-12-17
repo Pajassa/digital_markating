@@ -90,7 +90,6 @@ export default async function BlogPostPage({ params }: Props) {
   const path = `/blog/${post.slug}`;
   const others = posts.filter((p) => p.slug !== post.slug);
   const related = others.slice(0, 3);
-  const latest = [...others].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 4);
   const toc = [
     ...post.content.filter((b) => b.heading).map((b) => ({ id: slugify(b.heading!), label: b.toc ?? b.heading! })),
     ...(post.faqs ? [{ id: "faq", label: "FAQ" }] : []),
@@ -128,7 +127,7 @@ export default async function BlogPostPage({ params }: Props) {
             <CoverArt variant={post.art} label={`Featured illustration for “${post.title}”`} className="aspect-[21/9] rounded-[28px]" />
           )}
         </div>
-        <div className="container-x max-w-[1320px] py-12 sm:py-16">
+        <div className="container-x max-w-5xl py-12 sm:py-16">
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-line pb-6">
             <div className="flex flex-wrap items-center gap-3">
               <span className="text-muted">Tags</span>
@@ -139,7 +138,7 @@ export default async function BlogPostPage({ params }: Props) {
             <ShareButton title={post.title} />
           </div>
 
-          <div className="mt-10 grid gap-10 lg:grid-cols-[280px_minmax(0,1fr)] xl:grid-cols-[280px_minmax(0,1fr)_300px]">
+          <div className="mt-10 grid gap-10 lg:grid-cols-[280px_minmax(0,1fr)]">
             {toc.length > 0 && (
               <div className="lg:sticky lg:top-28 lg:self-start">
                 <TableOfContents items={toc} />
@@ -489,28 +488,6 @@ export default async function BlogPostPage({ params }: Props) {
                 </div>
               </aside>
             </div>
-
-            <aside aria-labelledby="latest-posts" className="lg:col-span-2 xl:sticky xl:top-28 xl:col-span-1 xl:self-start">
-              <p id="latest-posts" className="font-display text-xl font-semibold">Latest blogs</p>
-              <ul className="mt-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-1">
-                {latest.map((p) => (
-                  <li key={p.slug}>
-                    <Link href={`/blog/${p.slug}`} className="group flex gap-4 rounded-2xl border border-line bg-ink-2 p-3 transition-colors hover:border-violet/60">
-                      {p.coverImage ? (
-                        <Image src={p.coverImage.src} alt={p.coverImage.alt} width={80} height={80} unoptimized={p.coverImage.src.endsWith(".svg")} className="size-20 shrink-0 rounded-xl object-cover" />
-                      ) : (
-                        <CoverArt variant={p.art} label={`Thumbnail for “${p.title}”`} className="aspect-square w-20 shrink-0 rounded-xl" />
-                      )}
-                      <span className="min-w-0">
-                        <span className="font-mono text-[11px] text-lime">{p.category}</span>
-                        <span className="mt-1 block font-medium leading-snug group-hover:text-violet-soft">{p.title}</span>
-                        <time dateTime={p.date} className="mt-1 block text-xs text-muted">{formatDate(p.date)}</time>
-                      </span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </aside>
           </div>
         </div>
       </article>
