@@ -20,7 +20,7 @@ Placeholder content is flagged in the UI (`isDemo` / `isSample`) and must be rep
 `.github/workflows/ci.yml` runs automatically on every pull request and every push to `main`:
 
 1. **CI**: `npm ci`, type check, production build, and lint (in a parallel job).
-2. **CD** (pushes to `main` only, after CI passes): SSH into the Contabo server, the same one the Pajasa website deploys to, then pull `main`, `npm ci`, `npm run build`, restart the app with pm2 and check that it answers on its port.
+2. **CD** (pushes to `main` only, after CI passes): SSH into the Contabo server, the same one the Pajasa website deploys to, then pull `main`, `npm ci`, `npm run build`, restart the live pm2 app and check that tesoap.com answers.
 
 Repository **secrets** (Settings → Secrets and variables → Actions), the same values as the `pajasa_website` repo, or set once as organization secrets for `Pajassa`:
 
@@ -36,8 +36,7 @@ Optional repository **variables** (defaults shown):
 | Variable | Default |
 | --- | --- |
 | `DEPLOY_PATH` | `/home/digital_markating` |
-| `PM2_APP` | `tesoap-website` |
-| `APP_PORT` | `3002` (the Pajasa website uses 3001) |
-| `NEXT_PUBLIC_SITE_URL` | `https://tesoap.com` (CI build only) |
+| `PM2_APP` | `digital-markating` (the pm2 app that serves tesoap.com) |
+| `NEXT_PUBLIC_SITE_URL` | `https://tesoap.com` (used for the CI build and the post-deploy check) |
 
-The first deploy clones the repo into `DEPLOY_PATH` and registers the app with pm2. Put production env values (`LEAD_WEBHOOK_URL` and so on) in `DEPLOY_PATH/.env.local` on the server, and point the web server (Nginx) for `tesoap.com` at `localhost:APP_PORT`.
+After building, the deploy restarts `PM2_APP`, checks that it runs from `DEPLOY_PATH`, and fails unless `https://tesoap.com` answers. Production env values (`LEAD_WEBHOOK_URL` and so on) go in `DEPLOY_PATH/.env.local` on the server.
