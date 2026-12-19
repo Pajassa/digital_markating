@@ -1,0 +1,107 @@
+name: Website CI/CD
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tesoap-ci-${{ github.workflow }}-${{ github.ref }}
+  # Cancel superseded PR runs, but never stop a run on main halfway through a deploy
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  # CI: type check and production build
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
+      NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL || 'https://tesoap.com' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Check types
+        run: npm run typecheck
+      - name: Build website
+        run: npm run build
+
+  lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+
+  # CD: after build and lint pass on main, pull and rebuild on the Contabo server
+  # (the same server and SSH secrets the Pajasa website deploy uses)
+  deploy:
+    needs: [build, lint]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    concurrency:
+      group: tesoap-deploy
+      cancel-in-progress: false
+    env:
+      DEPLOY_PATH: ${{ vars.DEPLOY_PATH || '/home/digital_markating' }}
+      PM2_APP: ${{ vars.PM2_APP || 'tesoap-website' }}
+      APP_PORT: ${{ vars.APP_PORT || '3002' }}
+      REPO_URL: https://github.com/${{ github.repository }}.git
+    steps:
+      - name: Deploy over SSH
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.SSH_USER }}
+          key: ${{ secrets.SSH_KEY }}
+          port: ${{ secrets.SSH_PORT || 22 }}
+          command_timeout: 15m
+          envs: DEPLOY_PATH,PM2_APP,APP_PORT,REPO_URL
+          script: |
+            set -e
+            # node, npm and pm2 come from nvm, which a non-interactive shell does not load
+            export NVM_DIR="$HOME/.nvm"
+            . "$NVM_DIR/nvm.sh"
+
+            # First deploy: clone the repo
+            if [ ! -d "$DEPLOY_PATH/.git" ]; then
+              git clone "$REPO_URL" "$DEPLOY_PATH"
+            fi
+
+            cd "$DEPLOY_PATH"
+            git fetch origin main
+            git reset --hard origin/main
+            npm ci
+            npm run build
+
+            # Restart the app, or register it with pm2 on the first deploy
+            if pm2 describe "$PM2_APP" > /dev/null 2>&1; then
+              pm2 restart "$PM2_APP" --update-env
+            else
+              pm2 start npm --name "$PM2_APP" -- run start -- -p "$APP_PORT"
+            fi
+            pm2 save
+
+            # Fail the deploy if the site does not answer within 30 seconds
+            for i in $(seq 1 15); do
+              if curl -fsS -o /dev/null "http://localhost:$APP_PORT/"; then echo "Site is up"; exit 0; fi
+              sleep 2
+            done
+            echo "Site did not respond on port $APP_PORT"
+            pm2 logs "$PM2_APP" --lines 40 --nostream
+            exit 1
