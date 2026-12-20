@@ -3,9 +3,11 @@ import { chooseDigitalMarketingAgency } from "./choose-digital-marketing-agency"
 import { landingPageOptimizationSingapore } from "./landing-page-optimization-singapore";
 import { emailMarketingMumbai2027 } from "./email-marketing-mumbai-2027";
 import { aiChatbotsForBusiness } from "./ai-chatbots-for-business";
+import { websiteGettingTrafficButNoEnquiries } from "./website-getting-traffic-but-no-enquiries";
 
 /** Starter articles. Edit freely or replace with a CMS source later. */
 export const posts: BlogPost[] = [
+  websiteGettingTrafficButNoEnquiries,
   aiChatbotsForBusiness,
   emailMarketingMumbai2027,
   landingPageOptimizationSingapore,
