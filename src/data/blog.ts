@@ -4,9 +4,11 @@ import { landingPageOptimizationSingapore } from "./landing-page-optimization-si
 import { emailMarketingMumbai2027 } from "./email-marketing-mumbai-2027";
 import { aiChatbotsForBusiness } from "./ai-chatbots-for-business";
 import { websiteGettingTrafficButNoEnquiries } from "./website-getting-traffic-but-no-enquiries";
+import { emailMarketingAutomationStatisticsSingapore2027 } from "./email-marketing-automation-statistics-singapore-2027";
 
 /** Starter articles. Edit freely or replace with a CMS source later. */
 export const posts: BlogPost[] = [
+  emailMarketingAutomationStatisticsSingapore2027,
   websiteGettingTrafficButNoEnquiries,
   aiChatbotsForBusiness,
   emailMarketingMumbai2027,
@@ -23,8 +25,10 @@ export const posts: BlogPost[] = [
     author: "Tesoap Lab Editorial",
     art: "skyline",
     coverImage: {
-      src: "/images/blog/pdf-singapore-seo-2.png",
-      alt: "Twilight view of Singapore Marina Bay Sands, Gardens by the Bay, and CBD skyline",
+      src: "/images/blog/covers/seo-cost-in-singapore-in-2027.svg",
+      alt: "SEO Cost in Singapore 2027 — Retainers, tiers, ROI & agency fees",
+      width: 1600,
+      height: 900,
     },
     deck: "A realistic 2027 SEO budget in Singapore starts around S$1,600–S$3,200/month for growth-focused SMEs and S$3,200–S$6,400+ for competitive markets—here is how verified 2026 agency pricing, AI-search scope, and unit economics shape what you should pay.",
     tags: ["SEO Pricing", "Singapore SEO", "SEO Cost 2027", "AEO & GEO", "SEO ROI", "Digital Marketing"],
@@ -49,6 +53,13 @@ export const posts: BlogPost[] = [
           { value: "3%–6%", label: "Projected 2027 like-for-like fee adjustment" },
           { value: "S$1,500–5,000", label: "2026 Singapore AEO/GEO retainer range" },
         ],
+        image: {
+          src: "/images/blog/pdf-singapore-seo-2.png",
+          alt: "Twilight view of Singapore Marina Bay Sands, Gardens by the Bay, and CBD skyline",
+          caption: "Singapore Marina Bay twilight skyline — verified 2026 agency pricing provides the anchor for 2027 SEO budgets.",
+          width: 1000,
+          height: 429,
+        },
       },
       {
         toc: "Executive summary",
@@ -289,6 +300,12 @@ export const posts: BlogPost[] = [
     readingMinutes: 12,
     author: "Paras Sangwan",
     art: "rings",
+    coverImage: {
+      src: "/images/blog/covers/conversion-rate-optimization-2027.svg",
+      alt: "Conversion Rate Optimization — Benchmarks, formula & 8 strategies",
+      width: 1600,
+      height: 900,
+    },
     deck: "How to turn existing traffic into more sales and qualified leads in 2027—backed by 110M+ session benchmarks, before-and-after page examples, and a 6-step testing loop.",
     tags: ["CRO", "Conversion Optimization", "Landing Pages", "Ecommerce", "A/B Testing", "Lead Generation"],
     citation: true,
@@ -742,6 +759,12 @@ export const posts: BlogPost[] = [
     readingMinutes: 10,
     author: "Tesoap Lab Editorial",
     art: "skyline",
+    coverImage: {
+      src: "/images/blog/covers/digital-marketing-trends-in-singapore-2027.svg",
+      alt: "Digital Marketing Trends 2027 — AI, GEO, TikTok, creators & SMEs",
+      width: 1600,
+      height: 900,
+    },
     deck: "Singapore is close to fully online, AI tools are now part of how people shop, and short video decides what gets bought. Here is what the numbers say about [digital marketing in Singapore](/singapore/digital-marketing-agency) going into 2027, and what to do about it.",
     tags: ["Digital Marketing", "Singapore", "AI Marketing", "GEO", "Social Media", "SME Strategy"],
     citation: true,
@@ -1097,6 +1120,12 @@ export const posts: BlogPost[] = [
     readingMinutes: 12,
     author: "Paras Sangwan",
     art: "steps",
+    coverImage: {
+      src: "/images/blog/covers/technical-website-seo-audit-report.svg",
+      alt: "Technical SEO Audit Report — Crawl checks, CWV & 10-point plan",
+      width: 1600,
+      height: 900,
+    },
     deck: "A technical SEO audit checks whether search engines can reach, read and index your website, and whether visitors can use it comfortably. It is a health check for the machinery behind your content.",
     tags: ["Technical SEO", "SEO Audit", "Core Web Vitals", "Google Search Console", "Indexing"],
     citation: true,
@@ -1337,6 +1366,12 @@ export const posts: BlogPost[] = [
     readingMinutes: 14,
     author: "Tesoap Lab Editorial",
     art: "grid",
+    coverImage: {
+      src: "/images/blog/covers/ui-design-trends-2026-2027.svg",
+      alt: "UI Design Trends in 2026–2027 — Agentic, adaptive & spatial UX",
+      width: 1600,
+      height: 900,
+    },
     deck: "UI design in 2027 won't just look different—it will behave differently. This evidence-backed guide separates what is already happening in 2026 from what analysts actually forecast for 2027.",
     tags: ["UI Design", "UX", "Artificial Intelligence", "Accessibility", "Design Systems"],
     citation: true,
@@ -1542,6 +1577,12 @@ export const posts: BlogPost[] = [
     readingMinutes: 9,
     author: "Tesoap Lab Editorial",
     art: "orbit",
+    coverImage: {
+      src: "/images/blog/covers/evolution-of-seo-in-the-ai-era.svg",
+      alt: "Evolution of SEO in the AI Era — From keywords to AI Overviews & GEO",
+      width: 1600,
+      height: 900,
+    },
     deck: "How artificial intelligence is changing search, what the research shows, and how to build visibility that lasts.",
     tags: ["SEO", "Artificial Intelligence", "Digital Marketing"],
     citation: true,
@@ -1727,6 +1768,12 @@ export const posts: BlogPost[] = [
     readingMinutes: 7,
     author: "Tesoap Lab Editorial",
     art: "waves",
+    coverImage: {
+      src: "/images/blog/covers/seo-strategies-for-indian-businesses.svg",
+      alt: "SEO Strategies for India — Mobile-first, vernacular & local intent",
+      width: 1600,
+      height: 900,
+    },
     content: [
       { paragraphs: ["Search behaviour in India has some features of its own. Most searches happen on mobile, many buyers mix English with regional languages, and local intent like 'near me' is very common. A good SEO strategy has to account for all of this.", "If you want a team to plan and run this for you, see our [SEO services](/services/seo)."] },
       { heading: "1. Treat mobile performance as a ranking requirement", paragraphs: ["Google indexes the mobile version of your site first. Slow pages on mid-range Android devices and patchy networks hurt both rankings and conversions."], list: ["Compress and properly size images", "Limit third-party scripts", "Check Core Web Vitals in Search Console"] },
@@ -1744,6 +1791,12 @@ export const posts: BlogPost[] = [
     readingMinutes: 6,
     author: "Tesoap Lab Editorial",
     art: "bars",
+    coverImage: {
+      src: "/images/blog/covers/google-ads-vs-meta-ads.svg",
+      alt: "Google Ads vs Meta Ads — Capture demand vs create demand",
+      width: 1600,
+      height: 900,
+    },
     content: [
       { paragraphs: ["Google Ads and Meta Ads aren't really competing for the same job. Google captures demand that already exists. Meta creates demand among people who haven't started looking yet."] },
       { heading: "When Google Ads usually comes first", paragraphs: ["If people already search for your product or service, search ads put you in front of them at the moment of intent. Service businesses, B2B and urgent-need categories often start here."] },
@@ -1760,6 +1813,12 @@ export const posts: BlogPost[] = [
     readingMinutes: 8,
     author: "Tesoap Lab Editorial",
     art: "steps",
+    coverImage: {
+      src: "/images/blog/covers/how-to-generate-qualified-business-leads.svg",
+      alt: "Generate Qualified Business Leads — Align ads, landing pages & CRM",
+      width: 1600,
+      height: 900,
+    },
     content: [
       { paragraphs: ["A low cost per lead looks good on a report until the sales team spends its week chasing people who were never going to buy. Lead quality is a marketing problem as much as a sales problem."] },
       { heading: "Define what 'qualified' means", paragraphs: ["Agree with sales on the criteria that make a lead worth following up: budget, timeline, location, company size. Without that definition, optimisation has no target."] },
@@ -1777,6 +1836,12 @@ export const posts: BlogPost[] = [
     readingMinutes: 20,
     author: "Tesoap Lab Editorial",
     art: "rings",
+    coverImage: {
+      src: "/images/blog/covers/local-seo-guide-for-indian-businesses.svg",
+      alt: "Local SEO Guide for India — Rank on Google Maps & attract buyers",
+      width: 1600,
+      height: 900,
+    },
     deck: "What decides which businesses show up when someone searches “best dentist near me”? A practical, data-backed walkthrough of Google Business Profile, local keywords, reviews, mobile performance and a 90-day plan.",
     tags: ["Local SEO", "Google Business Profile", "Google Maps", "India", "Reviews"],
     citation: true,

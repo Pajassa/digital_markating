@@ -10,6 +10,12 @@ export const chooseDigitalMarketingAgency: BlogPost = {
   readingMinutes: 7,
   author: "Tesoap Lab Editorial",
   art: "skyline",
+  coverImage: {
+    src: "/images/blog/covers/how-to-choose-a-digital-marketing-agency-in-singapore.svg",
+    alt: "Choose a Digital Marketing Agency — 12 questions, red flags & 2027 costs",
+    width: 1600,
+    height: 900,
+  },
   deck: "Before you sign with a digital marketing agency in Singapore, test its evidence, team, pricing and compliance. The 12 questions below show the warning signs and what a strong answer includes.",
   tags: ["Digital Marketing", "Singapore", "Agency Selection", "Agency KPIs", "PDPA"],
   content: [

@@ -11,6 +11,12 @@ export const aiChatbotsForBusiness: BlogPost = {
   author: "Tesoap Lab Editorial",
   authorType: "Organization",
   art: "orbit",
+  coverImage: {
+    src: "/images/blog/covers/ai-chatbots-for-business-customer-communication.svg",
+    alt: "AI Chatbots for Business — Speed, cost benchmarks & WhatsApp",
+    width: 1600,
+    height: 900,
+  },
   tags: ["AI Chatbots", "Customer Support Automation", "WhatsApp Chatbot", "Conversational AI", "Lead Generation"],
   deck: "Customers want an answer now, and most businesses cannot staff a person for every question at every hour. The 2026 data shows chatbots cut the cost of routine contacts sharply, while customers still want a quick way to reach a human when the bot fails.",
   citation: true,

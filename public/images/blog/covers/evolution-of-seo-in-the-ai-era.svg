@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="Evolution of SEO in the AI Era — From keywords to AI Overviews &amp; GEO">
+  <rect width="1600" height="900" fill="#0B0E17"/>
+  
+    <g fill="#192033">
+      <rect x="64" y="764" width="74" height="136"/>
+      <rect x="154" y="720" width="62" height="180"/>
+      <rect x="232" y="748" width="84" height="152"/>
+      <rect x="334" y="706" width="64" height="194"/>
+      <rect x="414" y="756" width="80" height="144"/>
+      <rect x="510" y="724" width="58" height="176"/>
+      <rect x="1080" y="742" width="72" height="158"/>
+      <rect x="1170" y="708" width="64" height="192"/>
+      <rect x="1252" y="748" width="88" height="152"/>
+      <rect x="1356" y="696" width="68" height="204"/>
+      <rect x="1442" y="736" width="84" height="164"/>
+    </g>
+    <g fill="#242D47">
+      <rect x="860" y="744" width="62" height="156"/>
+      <rect x="938" y="714" width="56" height="186"/>
+      <rect x="1010" y="754" width="52" height="146"/>
+    </g>
+
+  <!-- Left Editorial Text -->
+  <text x="92" y="196" font-family="ui-monospace, SFMono-Regular, Menlo, sans-serif" font-size="23" font-weight="700" letter-spacing="1.6" fill="#60A5FA">AI SEARCH  |  SEO GUIDE</text>
+  <text x="92" y="296" font-family="Space Grotesk, system-ui, -apple-system, sans-serif" font-size="74" font-weight="700" letter-spacing="-1.5" fill="#FFFFFF">Evolution of SEO</text><text x="92" y="378" font-family="Space Grotesk, system-ui, -apple-system, sans-serif" font-size="74" font-weight="700" letter-spacing="-1.5" fill="#FFFFFF">in the AI Era</text>
+  <text x="92" y="446" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="28" fill="#D1D5DB">From keywords to AI Overviews &amp; GEO</text>
+
+  <!-- Brand Pill -->
+  <rect x="92" y="488" width="318" height="72" rx="12" fill="#2563EB"/>
+  <text x="251" y="534" text-anchor="middle" font-family="Space Grotesk, system-ui, -apple-system, sans-serif" font-size="28" font-weight="700" fill="#FFFFFF">TESOAP Lab</text>
+
+  <!-- Right Feature Card -->
+  <g transform="translate(880, 152)">
+    <rect width="628" height="444" rx="22" fill="#FFFFFF"/>
+    <circle cx="34" cy="34" r="9" fill="#CBD5E1"/><circle cx="62" cy="34" r="9" fill="#CBD5E1"/><circle cx="90" cy="34" r="9" fill="#CBD5E1"/><text x="38" y="96" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="20" fill="#6B7280">Search click share (Pew 2025)</text><text x="38" y="148" font-family="Space Grotesk, system-ui, -apple-system, sans-serif" font-size="38" font-weight="700" fill="#111827">Intent &amp; Trust Win</text><text x="38" y="204" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="600" fill="#111827">No AI summary</text><rect x="212" y="188" width="276" height="22" rx="6" fill="#EEF2F7"/><rect x="212" y="188" width="276" height="22" rx="6" fill="#CBD5E1"/><text x="588" y="205" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="17" font-weight="700" fill="#111827">15%</text><text x="38" y="262" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="600" fill="#111827">With AI summary</text><rect x="212" y="246" width="276" height="22" rx="6" fill="#EEF2F7"/><rect x="212" y="246" width="146" height="22" rx="6" fill="#2563EB"/><text x="588" y="263" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="17" font-weight="700" fill="#111827">8%</text><text x="38" y="320" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="600" fill="#111827">Link in summary</text><rect x="212" y="304" width="276" height="22" rx="6" fill="#EEF2F7"/><rect x="212" y="304" width="33" height="22" rx="6" fill="#CBD5E1"/><text x="588" y="321" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="17" font-weight="700" fill="#111827">1%</text><text x="38" y="378" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="600" fill="#111827">Global users</text><rect x="212" y="362" width="276" height="22" rx="6" fill="#EEF2F7"/><rect x="212" y="362" width="253" height="22" rx="6" fill="#CBD5E1"/><text x="588" y="379" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="17" font-weight="700" fill="#111827">6 bn</text>
+  </g>
+</svg>

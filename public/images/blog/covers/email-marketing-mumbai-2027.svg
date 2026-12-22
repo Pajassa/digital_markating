@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="Email Marketing in Mumbai — Costs, festive dates &amp; campaign plans">
+  <rect width="1600" height="900" fill="#0B0E17"/>
+  
+        <g fill="#192033">
+          <rect x="48" y="766" width="66" height="134"/>
+          <rect x="130" y="716" width="58" height="184"/>
+          <rect x="204" y="744" width="82" height="156"/>
+          <rect x="306" y="696" width="62" height="204"/>
+          <rect x="388" y="758" width="74" height="142"/>
+          <rect x="1180" y="730" width="70" height="170"/>
+          <rect x="1266" y="694" width="68" height="206"/>
+          <rect x="1352" y="740" width="86" height="160"/>
+          <rect x="1454" y="710" width="78" height="190"/>
+        </g>
+        <g fill="#242D47">
+          <rect x="820" y="736" width="120" height="164" rx="4"/>
+          <rect x="956" y="706" width="74" height="194" rx="4"/>
+          <path d="M846 736 Q880 688 914 736 Z"/>
+        </g>
+
+  <!-- Left Editorial Text -->
+  <text x="92" y="196" font-family="ui-monospace, SFMono-Regular, Menlo, sans-serif" font-size="23" font-weight="700" letter-spacing="1.6" fill="#60A5FA">MUMBAI  |  2027 GUIDE</text>
+  <text x="92" y="296" font-family="Space Grotesk, system-ui, -apple-system, sans-serif" font-size="76" font-weight="700" letter-spacing="-1.5" fill="#FFFFFF">Email Marketing</text><text x="92" y="381" font-family="Space Grotesk, system-ui, -apple-system, sans-serif" font-size="76" font-weight="700" letter-spacing="-1.5" fill="#FFFFFF">in Mumbai</text>
+  <text x="92" y="449" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="28" fill="#D1D5DB">Costs, festive dates &amp; campaign plans</text>
+
+  <!-- Brand Pill -->
+  <rect x="92" y="491" width="318" height="72" rx="12" fill="#2563EB"/>
+  <text x="251" y="537" text-anchor="middle" font-family="Space Grotesk, system-ui, -apple-system, sans-serif" font-size="28" font-weight="700" fill="#FFFFFF">TESOAP Lab</text>
+
+  <!-- Right Feature Card -->
+  <g transform="translate(880, 152)">
+    <rect width="628" height="444" rx="22" fill="#FFFFFF"/>
+    <circle cx="34" cy="34" r="9" fill="#CBD5E1"/><circle cx="62" cy="34" r="9" fill="#CBD5E1"/><circle cx="90" cy="34" r="9" fill="#CBD5E1"/><text x="38" y="96" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="20" fill="#6B7280">Lifecycle sequence</text><text x="38" y="148" font-family="Space Grotesk, system-ui, -apple-system, sans-serif" font-size="42" font-weight="700" fill="#111827">3 Core Flows</text><rect x="38" y="186" width="552" height="44" rx="10" fill="#F3F6FC"/><circle cx="64" cy="208" r="11" fill="#2563EB"/><path d="M59 208 l4 4 7 -8" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><text x="88" y="214" font-family="Inter, system-ui, sans-serif" font-size="19" font-weight="600" fill="#111827">Welcome &amp; onboarding series</text><rect x="38" y="242" width="552" height="44" rx="10" fill="#F3F6FC"/><circle cx="64" cy="264" r="11" fill="#2563EB"/><path d="M59 264 l4 4 7 -8" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><text x="88" y="270" font-family="Inter, system-ui, sans-serif" font-size="19" font-weight="600" fill="#111827">Abandoned cart recovery</text><rect x="38" y="298" width="552" height="44" rx="10" fill="#F3F6FC"/><circle cx="64" cy="320" r="11" fill="#2563EB"/><path d="M59 320 l4 4 7 -8" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><text x="88" y="326" font-family="Inter, system-ui, sans-serif" font-size="19" font-weight="600" fill="#111827">Post-purchase retention</text><rect x="38" y="354" width="552" height="44" rx="10" fill="#F3F6FC"/><circle cx="64" cy="376" r="11" fill="#2563EB"/><path d="M59 376 l4 4 7 -8" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><text x="88" y="382" font-family="Inter, system-ui, sans-serif" font-size="19" font-weight="600" fill="#111827">PDPA &amp; consent-safe lists</text>
+  </g>
+</svg>

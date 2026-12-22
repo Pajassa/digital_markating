@@ -11,6 +11,12 @@ export const emailMarketingMumbai2027: BlogPost = {
   author: "Paras Sangwan",
   authorType: "Person",
   art: "waves",
+  coverImage: {
+    src: "/images/blog/covers/email-marketing-mumbai-2027.svg",
+    alt: "Email Marketing in Mumbai — Costs, festive dates & campaign plans",
+    width: 1600,
+    height: 900,
+  },
   tags: ["Email Marketing", "Mumbai", "Email Automation", "2027 Marketing", "Campaign Planning"],
   deck: "A practical guide to building an email programme that follows up with Mumbai customers, measures orders and enquiries, and respects subscriber preferences.",
   note: "Prices and performance figures below are examples from the supplied guide, not universal Mumbai benchmarks. Confirm festival dates, current legal requirements and provider quotes before launching a campaign.",
