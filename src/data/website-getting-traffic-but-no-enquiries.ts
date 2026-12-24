@@ -167,7 +167,7 @@ export const websiteGettingTrafficButNoEnquiries: BlogPost = {
       after: [
         "**Example.** A clinic's homepage carries a 6 MB banner. Visitors on 4G leave before the booking button appears.",
         "**What to do.** Compress images, use modern formats, remove unused plugins and consider a CDN.",
-        "**How to measure.** Run key pages through [PageSpeed Insights](https://pagespeed.web.dev/) and check Core Web Vitals in Search Console (see our [technical website SEO audit guide](/blog/technical-website-seo-audit-report) for exact targets).",
+        "**How to measure.** Run key pages through [PageSpeed Insights](https://pagespeed.web.dev/) and check Core Web Vitals in Search Console (see our [technical website SEO audit guide](/blog/technical-website-seo-audit-report) for exact targets). Our [free website audit tool, RankFix](https://rankfix.vrumo.in/#free-check), also flags slow-loading pages, broken links and mobile problems.",
       ],
     },
     {

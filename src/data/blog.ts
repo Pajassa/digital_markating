@@ -5,9 +5,11 @@ import { emailMarketingMumbai2027 } from "./email-marketing-mumbai-2027";
 import { aiChatbotsForBusiness } from "./ai-chatbots-for-business";
 import { websiteGettingTrafficButNoEnquiries } from "./website-getting-traffic-but-no-enquiries";
 import { emailMarketingAutomationStatisticsSingapore2027 } from "./email-marketing-automation-statistics-singapore-2027";
+import { linkedinAdsB2bSingapore } from "./linkedin-ads-b2b-singapore";
 
 /** Starter articles. Edit freely or replace with a CMS source later. */
 export const posts: BlogPost[] = [
+  linkedinAdsB2bSingapore,
   emailMarketingAutomationStatisticsSingapore2027,
   websiteGettingTrafficButNoEnquiries,
   aiChatbotsForBusiness,
@@ -178,7 +180,7 @@ export const posts: BlogPost[] = [
         practices: [
           { term: "Competition", text: "A neighbourhood service company trying to rank for a handful of local queries faces a different workload from a bank, law firm, insurer, SaaS platform or national e-commerce retailer. Best SEO Singapore identifies finance, legal, medical and e-commerce as categories likely to require larger budgets." },
           { term: "Website size", text: "A 20-page professional-services site can be audited and optimised far faster than an e-commerce store with thousands of products, filters, canonical URLs, faceted navigation paths and legacy redirects. OOm lists website size, target pages and keyword count among primary price drivers." },
-          { term: "Technical debt", text: "Broken internal linking, poor indexation, duplicated pages, slow templates, JavaScript rendering issues and weak information architecture all require specialist time. Run a structured [technical website SEO audit](/blog/technical-website-seo-audit-report) first—First Page Digital's migration service alone begins at S$3,000." },
+          { term: "Technical debt", text: "Broken internal linking, poor indexation, duplicated pages, slow templates, JavaScript rendering issues and weak information architecture all require specialist time. Run a structured [technical website SEO audit](/blog/technical-website-seo-audit-report) first, or start with a crawl in [RankFix, our site audit tool](https://rankfix.vrumo.in/)—First Page Digital's migration service alone begins at S$3,000." },
           { term: "Content volume & quality", text: "Research, subject-matter interviews, briefs, drafting, editing, fact-checking, images and updating existing pages all consume labour. Cheap packages reduce cost by limiting human review or relying heavily on automation—see our [content marketing services](/services/content-marketing) for editorial-led execution." },
           { term: "Backlinks & digital PR", text: "Earning authoritative links requires journalists, outreach specialists, research assets, data studies or PR campaigns. Published Singapore guides put individually priced links from the low hundreds upward, so retainers promising dozens of \"high-quality links\" for a few hundred dollars warrant scrutiny." },
           { term: "AI-search optimisation", text: "Agencies increasingly add AEO, GEO and AI visibility alongside Google rankings. Google cautions that third-party tools do not have access to Google's internal ranking data, so treat AI-visibility dashboards as directional measurement rather than control over search systems." },
@@ -233,7 +235,7 @@ export const posts: BlogPost[] = [
       },
       {
         paragraphs: [
-          "For most SMEs, a reasonable procurement approach is to compare **three proposals around the same scope**, calculate the total commitment rather than just the monthly price, and ask each agency what it would *not* do within your budget. Want an independent baseline before comparing quotes? [Request a free growth audit](/contact?intent=audit) from our team.",
+          "For most SMEs, a reasonable procurement approach is to compare **three proposals around the same scope**, calculate the total commitment rather than just the monthly price, and ask each agency what it would *not* do within your budget. Want an independent baseline before comparing quotes? [Request a free growth audit](/contact?intent=audit) from our team, or run your main pages through our [free SEO checker, RankFix](https://rankfix.vrumo.in/#free-check), first.",
         ],
       },
     ],
@@ -551,7 +553,7 @@ export const posts: BlogPost[] = [
           ],
         },
         after: [
-          "For lead-generation sites the drop is just as steep: conversion falls from almost 40% at 1 second to 29% at 3 seconds. Compress images, defer non-essential scripts, use a CDN, and pass Core Web Vitals on mobile first (our [technical SEO audit guide](/blog/technical-website-seo-audit-report) details the exact LCP, INP, and CLS targets).",
+          "For lead-generation sites the drop is just as steep: conversion falls from almost 40% at 1 second to 29% at 3 seconds. Compress images, defer non-essential scripts, use a CDN, and pass Core Web Vitals on mobile first (our [technical SEO audit guide](/blog/technical-website-seo-audit-report) details the exact LCP, INP, and CLS targets). To see how one of your own pages does, run it through our [free page speed and SEO check](https://rankfix.vrumo.in/#free-check).",
         ],
       },
       {
@@ -887,7 +889,7 @@ export const posts: BlogPost[] = [
             heading: "A practical GEO checklist for Singapore brands",
             paragraphs: [],
             list: [
-              "**Audit first.** Ask ChatGPT, Gemini, Perplexity and Google AI Mode the questions your customers ask, in English and Mandarin, and record who gets named. See our broader guide on [SEO in the AI era](/blog/evolution-of-seo-in-the-ai-era) for how AI Overviews and AI Mode affect click behaviour.",
+              "**Audit first.** Ask ChatGPT, Gemini, Perplexity and Google AI Mode the questions your customers ask, in English and Mandarin, and record who gets named. See our broader guide on [SEO in the AI era](/blog/evolution-of-seo-in-the-ai-era) for how AI Overviews and AI Mode affect click behaviour. Our RankFix tool also includes an [AI search readiness check](https://rankfix.vrumo.in/#free-check) for a single page.",
               "**Write answer-first.** Put a clear, factual answer in the opening lines of each page, then add depth, comparisons and local detail.",
               "**Earn mentions elsewhere.** Analysis of tens of thousands of AI responses suggests recommendations lean on third-party content, so PR, reviews and credible listings matter.",
               "**Be consistent.** Same business name, address, services and prices everywhere, with structured data on key pages.",
@@ -1070,7 +1072,7 @@ export const posts: BlogPost[] = [
         heading: "10. Conclusion",
         paragraphs: [
           "Singapore's marketing playbook for 2027 comes down to four moves: **be findable in AI answers as well as Google, make short video your main creative format, use messaging to close sales, and build on clean data**. Businesses that act early, especially SMEs able to use EDGE funding and the AI tax deduction, can gain ground while larger rivals are still planning.",
-          "If you want help turning these trends into a plan, an experienced [digital marketing agency in Singapore](/singapore/digital-marketing-agency) can audit your search, AI visibility, paid media and messaging in one pass—[book a free growth audit](/contact?intent=audit) to see where the quickest wins are.",
+          "If you want help turning these trends into a plan, an experienced [digital marketing agency in Singapore](/singapore/digital-marketing-agency) can audit your search, AI visibility, paid media and messaging in one pass—[book a free growth audit](/contact?intent=audit) to see where the quickest wins are. For a quick first look at your website, try our [free website SEO check](https://rankfix.vrumo.in/#free-check).",
         ],
       },
     ],
@@ -1153,6 +1155,7 @@ export const posts: BlogPost[] = [
         ] },
       ], after: [
         "**Suggested rhythm:** check Google Search Console monthly and crawl the whole site every three months. Audit again after a redesign, platform change or domain move. This is practical advice, not a Google rule.",
+        "**Want to see where your site stands?** Our own tool, [RankFix](https://rankfix.vrumo.in/), scores any public page out of 100 and explains how to fix each problem. The [single-page check is free](https://rankfix.vrumo.in/#free-check) and needs no sign-up.",
       ] },
       { toc: "How Google finds pages", heading: "How Google finds your pages", paragraphs: [
         "Google works in [three stages](https://developers.google.com/search/docs/fundamentals/how-search-works), and a page can drop out at any of them. A page must be crawled and indexed before it can appear.",
@@ -1305,6 +1308,7 @@ export const posts: BlogPost[] = [
         ["Low", "Add missing meta descriptions and needed alt text", "Content", "90 days", "Review key pages first"],
       ] }, after: [
         "Real-visitor speed data covers [the previous 28 days](https://developer.chrome.com/docs/crux/methodology), so a speed fix takes time to show fully.",
+        "To build a list like this for your own site, you can [run a whole-site audit in RankFix](https://rankfix.vrumo.in/#audit), our audit tool. It rates each issue by difficulty and impact.",
       ], subsections: [
         { heading: "Copy this structure for your own report", paragraphs: [], list: [
           "Summary: overall situation and the top three to five actions",
@@ -1332,6 +1336,7 @@ export const posts: BlogPost[] = [
         ["[PageSpeed Insights](https://pagespeed.web.dev/)", "Real-visitor data where available, plus a lab test", "Test a public page by its URL"],
         ["[Lighthouse](https://developer.chrome.com/docs/lighthouse)", "Page-level lab checks", "Open source"],
         ["[Rich Results Test](https://search.google.com/test/rich-results)", "Supported structured data", "Test a public URL or code"],
+        ["[RankFix](https://rankfix.vrumo.in/) (our own tool)", "Page checks for SEO, speed, links and structured data, plus whole-site audits", "Single-page check free, no sign-up; accounts free during early access"],
         ["[Screaming Frog SEO Spider](https://www.screamingfrog.co.uk/seo-spider/)", "Crawls links, status codes and page tags", "Free up to 500 URLs per crawl; [paid from £169 to £199 per licence a year](https://www.screamingfrog.co.uk/seo-spider/pricing/), by number bought"],
         ["[Ahrefs Webmaster Tools](https://ahrefs.com/webmaster-tools)", "Site audit and link data for verified sites", "Free, with 5,000 crawl credits per project a month"],
         ["[Bing Webmaster Tools](https://www.bing.com/webmasters)", "Bing indexing and site scan", "Free"],
@@ -1705,6 +1710,7 @@ export const posts: BlogPost[] = [
         "Internal linking and crawl accessibility",
       ], after: [
         "Google's documentation explains that pages must meet its existing Search technical requirements to be eligible for supporting links in AI Overviews and AI Mode. There is no guarantee that an indexed page will appear in an AI-generated response.",
+        "You can check most of this list on one page with our [free technical SEO checker, RankFix](https://rankfix.vrumo.in/#free-check).",
       ] },
       { toc: "9. The future of SEO", heading: "9. The future of SEO: what businesses should prepare for", paragraphs: [
         "The future of SEO involves more than competing for the first position on a results page. Several developments are likely to shape the next phase of digital visibility.",
@@ -1776,7 +1782,7 @@ export const posts: BlogPost[] = [
     },
     content: [
       { paragraphs: ["Search behaviour in India has some features of its own. Most searches happen on mobile, many buyers mix English with regional languages, and local intent like 'near me' is very common. A good SEO strategy has to account for all of this.", "If you want a team to plan and run this for you, see our [SEO services](/services/seo)."] },
-      { heading: "1. Treat mobile performance as a ranking requirement", paragraphs: ["Google indexes the mobile version of your site first. Slow pages on mid-range Android devices and patchy networks hurt both rankings and conversions."], list: ["Compress and properly size images", "Limit third-party scripts", "Check Core Web Vitals in Search Console"] },
+      { heading: "1. Treat mobile performance as a ranking requirement", paragraphs: ["Google indexes the mobile version of your site first. Slow pages on mid-range Android devices and patchy networks hurt both rankings and conversions."], list: ["Compress and properly size images", "Limit third-party scripts", "Check Core Web Vitals in Search Console", "Run key pages through our [free mobile SEO check](https://rankfix.vrumo.in/#free-check)"] },
       { heading: "2. Map keywords to intent, not just volume", paragraphs: ["A keyword with lower volume and clear buying intent is often worth more than a large informational one. Group keywords by intent and give each group a single page that owns it."] },
       { heading: "3. Account for language variation", paragraphs: ["Buyers may search in Hinglish or in regional scripts. Research these variations and, where your audience calls for it, create dedicated pages instead of machine-translated copies."] },
       { heading: "4. Build authority the slow, durable way", paragraphs: ["Relevant mentions from industry publications, associations and partners carry more weight than bulk directory links, and they don't carry the risk of a penalty."] },
@@ -2017,7 +2023,7 @@ export const posts: BlogPost[] = [
         ["Images", "Use appropriately sized and compressed images"],
         ["Security", "Implement HTTPS"],
       ] }, after: [
-        "A mobile-friendly website is not just a technical SEO requirement. It is also an important part of the customer experience.",
+        "A mobile-friendly website is not just a technical SEO requirement. It is also an important part of the customer experience. To test a page as it loads on a phone, use our [free website checker, RankFix](https://rankfix.vrumo.in/#free-check).",
       ] },
       { toc: "Local link building", heading: "Local link building: building authority in your market", paragraphs: [
         "Backlinks are links from other websites pointing to your website. For local businesses, relevant links can help establish credibility and strengthen the website’s wider authority. Examples include:",
@@ -2073,6 +2079,7 @@ export const posts: BlogPost[] = [
         { date: "Days 31–60", title: "Optimisation and content", text: "Objective: improve local relevance and website quality. Optimise business profile information, improve title tags and metadata, develop location-specific landing pages, publish relevant local content, improve internal linking, correct directory inconsistencies and implement appropriate structured data. Deliverable: an improved local search presence and stronger website foundations." },
         { date: "Days 61–90", title: "Authority and measurement", text: "Objective: improve visibility and evaluate business outcomes. Develop local partnerships, earn quality backlinks, establish a genuine review process, review customer feedback, monitor keyword performance, evaluate website traffic, track calls and enquiries, identify underperforming pages and improve conversion opportunities. Deliverable: a measurable performance report and an ongoing optimisation roadmap." },
       ], after: [
+        "For the website part of the days 1–30 audit, our [RankFix site audit tool](https://rankfix.vrumo.in/#audit) can list broken links, duplicate titles and slow pages.",
         "**Important.** The 90-day period is an implementation framework, not a guarantee of rankings or lead generation. SEO results depend on competition, location, business reputation, website quality and many other factors.",
       ] },
       { toc: "Mistakes to avoid", heading: "Common local SEO mistakes Indian businesses should avoid", paragraphs: [

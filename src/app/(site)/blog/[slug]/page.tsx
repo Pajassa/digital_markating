@@ -108,7 +108,7 @@ export default async function BlogPostPage({ params }: Props) {
               <span className="ml-3"><time dateTime={post.date}>{formatDate(post.date)}</time> · {post.readingMinutes} min read · {post.author}</span>
             </p>
             <h1 className="mt-6 text-4xl leading-[1.05] font-semibold sm:text-6xl">{post.title}</h1>
-            <p className="mt-6 text-xl leading-relaxed text-muted">{post.deck ?? post.excerpt}</p>
+            <p className="mt-6 text-xl leading-relaxed text-muted"><Rich text={post.deck ?? post.excerpt} /></p>
           </div>
         </header>
         <div className="container-x max-w-5xl">
@@ -383,8 +383,8 @@ export default async function BlogPostPage({ params }: Props) {
                       <dl className="mt-6 border-t border-line">
                         {block.practices.map((pr) => (
                           <div key={pr.term} className="grid gap-1 border-b border-line py-4 sm:grid-cols-[170px_minmax(0,1fr)] sm:gap-5">
-                            <dt className="font-display font-semibold text-white">{pr.term}</dt>
-                            <dd className="text-base leading-relaxed">{pr.text}</dd>
+                            <dt className="font-display font-semibold text-white"><Rich text={pr.term} /></dt>
+                            <dd className="text-base leading-relaxed"><Rich text={pr.text} /></dd>
                           </div>
                         ))}
                       </dl>
@@ -405,8 +405,8 @@ export default async function BlogPostPage({ params }: Props) {
                             {block.table.rows.map((row) => (
                               <tr key={row[0]}>
                                 {row.map((cell, ci) => ci === 0
-                                  ? <th key={ci} scope="row" className="border-t border-line px-5 py-3 align-top font-normal text-muted">{cell}</th>
-                                  : <td key={ci} className="border-t border-line px-5 py-3 align-top text-white">{cell}</td>)}
+                                  ? <th key={ci} scope="row" className="border-t border-line px-5 py-3 align-top font-normal text-muted"><Rich text={cell} /></th>
+                                  : <td key={ci} className="border-t border-line px-5 py-3 align-top text-white"><Rich text={cell} /></td>)}
                               </tr>
                             ))}
                           </tbody>

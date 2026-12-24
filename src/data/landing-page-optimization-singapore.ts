@@ -549,7 +549,7 @@ export const landingPageOptimizationSingapore: BlogPost = {
         "Do not lazy-load the main hero image"
       ],
       "after": [
-        "See our [Technical Website SEO Audit guide](/blog/technical-website-seo-audit-report) for deeper checks."
+        "See our [Technical Website SEO Audit guide](/blog/technical-website-seo-audit-report) for deeper checks, or test your landing page with our [free page checker, RankFix](https://rankfix.vrumo.in/#free-check)."
       ]
     },
     {

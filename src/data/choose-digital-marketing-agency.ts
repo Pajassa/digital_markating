@@ -138,7 +138,7 @@ export const chooseDigitalMarketingAgency: BlogPost = {
           heading: "10. Do you guarantee rankings or use “secret” tactics?",
           paragraphs: [
             "**Red flag:** Guaranteed #1 rankings, link schemes or bought reviews.",
-            "**Strong answer:** No guarantees, no fake reviews, and a clear account of where links come from. Ask for a [technical SEO audit](/blog/technical-website-seo-audit-report) before any big promise.",
+            "**Strong answer:** No guarantees, no fake reviews, and a clear account of where links come from. Ask for a [technical SEO audit](/blog/technical-website-seo-audit-report) before any big promise. You can check their findings against our own [free SEO check](https://rankfix.vrumo.in/#free-check).",
           ],
         },
         {
