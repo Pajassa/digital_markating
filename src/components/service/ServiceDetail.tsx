@@ -19,6 +19,12 @@ export function ServiceDetail({ service }: { service: Service }) {
           <SectionHeading tone="light" eyebrow="Overview" title={<span id="overview-heading">What {service.shortTitle} looks like with us.</span>} />
           <Reveal delay={0.1} className="space-y-5 text-lg leading-relaxed text-[#3c4155] lg:pt-12">
             {service.overview.map((p) => <p key={p}>{p}</p>)}
+            {service.guide && (
+              <p>
+                {service.guide.text}{" "}
+                <Link href={service.guide.href} className="font-medium text-violet underline underline-offset-4">{service.guide.label}</Link>.
+              </p>
+            )}
           </Reveal>
         </div>
       </section>

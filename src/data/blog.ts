@@ -6,9 +6,11 @@ import { aiChatbotsForBusiness } from "./ai-chatbots-for-business";
 import { websiteGettingTrafficButNoEnquiries } from "./website-getting-traffic-but-no-enquiries";
 import { emailMarketingAutomationStatisticsSingapore2027 } from "./email-marketing-automation-statistics-singapore-2027";
 import { linkedinAdsB2bSingapore } from "./linkedin-ads-b2b-singapore";
+import { googleSearchConsoleIndexingIssues } from "./google-search-console-indexing-issues";
 
 /** Starter articles. Edit freely or replace with a CMS source later. */
 export const posts: BlogPost[] = [
+  googleSearchConsoleIndexingIssues,
   linkedinAdsB2bSingapore,
   emailMarketingAutomationStatisticsSingapore2027,
   websiteGettingTrafficButNoEnquiries,
@@ -1176,7 +1178,7 @@ export const posts: BlogPost[] = [
         { label: "Set to noindex", value: 14 },
         { label: "Server error (5xx)", value: 8 },
       ] }, after: [
-        "Of the 372 indexable pages, 318 are indexed: 318 ÷ 372 = 85.5%. This is not an official score or a target. The redirected, canonicalised and noindexed addresses can be correct, so check each one before calling it an error.",
+        "Of the 372 indexable pages, 318 are indexed: 318 ÷ 372 = 85.5%. This is not an official score or a target. The redirected, canonicalised and noindexed addresses can be correct, so check each one before calling it an error. For a status-by-status walkthrough, see how to [fix Google Search Console indexing issues](/blog/google-search-console-indexing-issues).",
       ], table: { caption: "Other findings in the sample (illustrative data).", head: ["Other finding in the sample", "Count", "Share"], rows: [
         ["Indexable pages with no meta description", "96 of 372", "25.8%"],
         ["Images missing an alt attribute", "140 of 900", "15.6%"],
@@ -1709,7 +1711,7 @@ export const posts: BlogPost[] = [
         "Structured data that matches visible content",
         "Internal linking and crawl accessibility",
       ], after: [
-        "Google's documentation explains that pages must meet its existing Search technical requirements to be eligible for supporting links in AI Overviews and AI Mode. There is no guarantee that an indexed page will appear in an AI-generated response.",
+        "Google's documentation explains that pages must meet its existing Search technical requirements to be eligible for supporting links in AI Overviews and AI Mode. There is no guarantee that an indexed page will appear in an AI-generated response. If key pages are missing from Google altogether, start by learning how to [fix Google Search Console indexing issues](/blog/google-search-console-indexing-issues).",
         "You can check most of this list on one page with our [free technical SEO checker, RankFix](https://rankfix.vrumo.in/#free-check).",
       ] },
       { toc: "9. The future of SEO", heading: "9. The future of SEO: what businesses should prepare for", paragraphs: [

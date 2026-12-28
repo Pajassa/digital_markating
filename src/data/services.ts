@@ -23,6 +23,11 @@ export const services: Service[] = [
       "Most SEO engagements chase rankings. We chase the keywords that turn into enquiries, sales and pipeline — then build the technical foundation, content and authority to win them.",
       "Every recommendation is prioritised by expected business impact and effort, so your team always knows what moves the needle next.",
     ],
+    guide: {
+      text: "Key pages missing from Google? Our guide shows how to",
+      label: "fix Google Search Console indexing issues",
+      href: "/blog/google-search-console-indexing-issues",
+    },
     problems: [
       { title: "Traffic that doesn't convert", description: "You rank for informational terms, but buyers land on competitors." },
       { title: "Crawl and indexing issues", description: "Slow pages, duplicate URLs and broken templates quietly cap your visibility." },

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1080" width="1600" height="1080" role="img" aria-label="Sample report with 2,900 indexed and 1,900 not indexed pages.">
+<rect width="1600" height="1080" rx="28" fill="#171B29"/>
+<text x="70" y="92" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="32" font-weight="600" fill="#FFFFFF">Page indexing · example.com <tspan fill="#9298AA" font-weight="400">(illustration, sample data)</tspan></text>
+<text x="70" y="136" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="22" fill="#B7F36B">Last updated: check this date before reading anything below  ①</text>
+<rect x="70" y="176" width="420" height="150" rx="16" fill="#10131D" stroke="#2A3044" stroke-width="2"/>
+<text x="100" y="226" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="22" fill="#9298AA">Not indexed  ②</text>
+<text x="100" y="292" font-family="Space Grotesk, system-ui, -apple-system, sans-serif" font-size="52" font-weight="700" fill="#FFFFFF">1,900</text>
+<rect x="510" y="176" width="420" height="150" rx="16" fill="#1F2A1A" stroke="#B7F36B" stroke-width="2"/>
+<text x="540" y="226" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="22" fill="#9298AA">Indexed</text>
+<text x="540" y="292" font-family="Space Grotesk, system-ui, -apple-system, sans-serif" font-size="52" font-weight="700" fill="#FFFFFF">2,900</text>
+<text x="70" y="400" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="26" font-weight="600" fill="#FFFFFF">Why pages aren’t indexed  ③</text>
+<text x="1530" y="400" text-anchor="end" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="22" fill="#9298AA">Pages</text>
+<line x1="70" y1="422" x2="1530" y2="422" stroke="#2A3044" stroke-width="2"/>
+<text x="70" y="470" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="25" fill="#E5E7EB">Crawled, currently not indexed</text>
+<text x="1530" y="470" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="25" font-weight="700" fill="#FFFFFF">620</text>
+<line x1="70" y1="496" x2="1530" y2="496" stroke="#2A3044" stroke-width="1.5"/>
+<text x="70" y="544" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="25" fill="#E5E7EB">Discovered, currently not indexed</text>
+<text x="1530" y="544" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="25" font-weight="700" fill="#FFFFFF">410</text>
+<line x1="70" y1="570" x2="1530" y2="570" stroke="#2A3044" stroke-width="1.5"/>
+<text x="70" y="618" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="25" fill="#E5E7EB">Duplicate without user-selected canonical</text>
+<text x="1530" y="618" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="25" font-weight="700" fill="#FFFFFF">260</text>
+<line x1="70" y1="644" x2="1530" y2="644" stroke="#2A3044" stroke-width="1.5"/>
+<text x="70" y="692" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="25" fill="#E5E7EB">Page with redirect</text>
+<text x="1530" y="692" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="25" font-weight="700" fill="#FFFFFF">230</text>
+<line x1="70" y1="718" x2="1530" y2="718" stroke="#2A3044" stroke-width="1.5"/>
+<text x="70" y="766" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="25" fill="#E5E7EB">Not found (404)</text>
+<text x="1530" y="766" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="25" font-weight="700" fill="#FFFFFF">180</text>
+<line x1="70" y1="792" x2="1530" y2="792" stroke="#2A3044" stroke-width="1.5"/>
+<text x="70" y="840" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="25" fill="#E5E7EB">Excluded by noindex tag</text>
+<text x="1530" y="840" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="25" font-weight="700" fill="#FFFFFF">110</text>
+<line x1="70" y1="866" x2="1530" y2="866" stroke="#2A3044" stroke-width="1.5"/>
+<text x="70" y="914" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="25" fill="#E5E7EB">Blocked by robots.txt</text>
+<text x="1530" y="914" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="25" font-weight="700" fill="#FFFFFF">60</text>
+<line x1="70" y1="940" x2="1530" y2="940" stroke="#2A3044" stroke-width="1.5"/>
+<text x="70" y="988" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="25" fill="#E5E7EB">Soft 404</text>
+<text x="1530" y="988" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="25" font-weight="700" fill="#FFFFFF">30</text>
+<line x1="70" y1="1014" x2="1530" y2="1014" stroke="#2A3044" stroke-width="1.5"/>
+</svg>

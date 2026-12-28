@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 940" width="1600" height="940" role="img" aria-label="Sample page not on Google, with discovery and canonical problems marked.">
+<rect width="1600" height="940" rx="28" fill="#171B29"/>
+<rect x="70" y="56" width="1460" height="72" rx="36" fill="#10131D" stroke="#2A3044" stroke-width="2"/>
+<text x="112" y="102" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="22" fill="#E5E7EB">https://example.com/services/seo-audit <tspan fill="#9298AA">(illustration, sample data)</tspan></text>
+<text x="70" y="196" font-family="Space Grotesk, system-ui, -apple-system, sans-serif" font-size="36" font-weight="700" fill="#FFFFFF">URL is not on Google</text>
+<rect x="70" y="228" width="1460" height="70" rx="10" fill="#2B2350" stroke="#8F7BFF" stroke-width="1.5"/>
+<text x="100" y="272" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="24" fill="#FFFFFF">Discovery: sitemaps</text>
+<text x="680" y="272" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="24" fill="#FFFFFF">None detected</text>
+<text x="1500" y="272" text-anchor="end" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="24" font-weight="700" fill="#B7F36B">← fix</text>
+<rect x="70" y="308" width="1460" height="70" rx="10" fill="#2B2350" stroke="#8F7BFF" stroke-width="1.5"/>
+<text x="100" y="352" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="24" fill="#FFFFFF">Discovery: referring page</text>
+<text x="680" y="352" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="24" fill="#FFFFFF">None detected</text>
+<text x="1500" y="352" text-anchor="end" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="24" font-weight="700" fill="#B7F36B">← fix</text>
+<line x1="70" y1="458" x2="1530" y2="458" stroke="#2A3044" stroke-width="1.5"/>
+<text x="100" y="432" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="24" fill="#9298AA">Last crawl</text>
+<text x="680" y="432" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="24" fill="#FFFFFF">18 Nov 2026</text>
+<line x1="70" y1="538" x2="1530" y2="538" stroke="#2A3044" stroke-width="1.5"/>
+<text x="100" y="512" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="24" fill="#9298AA">Crawl allowed?</text>
+<text x="680" y="512" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="24" fill="#FFFFFF">Yes</text>
+<line x1="70" y1="618" x2="1530" y2="618" stroke="#2A3044" stroke-width="1.5"/>
+<text x="100" y="592" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="24" fill="#9298AA">Page fetch</text>
+<text x="680" y="592" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="24" fill="#FFFFFF">Successful</text>
+<line x1="70" y1="698" x2="1530" y2="698" stroke="#2A3044" stroke-width="1.5"/>
+<text x="100" y="672" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="24" fill="#9298AA">Indexing allowed?</text>
+<text x="680" y="672" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="24" fill="#FFFFFF">Yes</text>
+<line x1="70" y1="778" x2="1530" y2="778" stroke="#2A3044" stroke-width="1.5"/>
+<text x="100" y="752" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="24" fill="#9298AA">User-declared canonical</text>
+<text x="680" y="752" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="24" fill="#FFFFFF">/services/seo-audit</text>
+<rect x="70" y="788" width="1460" height="70" rx="10" fill="#2B2350" stroke="#8F7BFF" stroke-width="1.5"/>
+<text x="100" y="832" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="24" fill="#FFFFFF">Google-selected canonical</text>
+<text x="680" y="832" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="24" fill="#FFFFFF">/services/seo</text>
+<text x="1500" y="832" text-anchor="end" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="24" font-weight="700" fill="#B7F36B">← fix</text>
+<text x="70" y="908" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="20" fill="#9298AA">Highlighted rows: no sitemap or internal link, and Google chose a different canonical.</text></svg>

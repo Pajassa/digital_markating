@@ -29,6 +29,8 @@ export interface Service {
   capabilities: string[];
   heroHeadline: string;
   overview: string[];
+  /** Optional related guide linked under the overview, e.g. "Pages missing from Google? Learn how to" + link. */
+  guide?: { text: string; label: string; href: string };
   problems: { title: string; description: string }[];
   approach: { title: string; description: string }[];
   benefits: string[];
