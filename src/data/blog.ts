@@ -7,9 +7,11 @@ import { websiteGettingTrafficButNoEnquiries } from "./website-getting-traffic-b
 import { emailMarketingAutomationStatisticsSingapore2027 } from "./email-marketing-automation-statistics-singapore-2027";
 import { linkedinAdsB2bSingapore } from "./linkedin-ads-b2b-singapore";
 import { googleSearchConsoleIndexingIssues } from "./google-search-console-indexing-issues";
+import { technicalSeoAuditGuide } from "./technical-seo-audit-guide";
 
 /** Starter articles. Edit freely or replace with a CMS source later. */
 export const posts: BlogPost[] = [
+  technicalSeoAuditGuide,
   googleSearchConsoleIndexingIssues,
   linkedinAdsB2bSingapore,
   emailMarketingAutomationStatisticsSingapore2027,
@@ -1311,6 +1313,7 @@ export const posts: BlogPost[] = [
       ] }, after: [
         "Real-visitor speed data covers [the previous 28 days](https://developer.chrome.com/docs/crux/methodology), so a speed fix takes time to show fully.",
         "To build a list like this for your own site, you can [run a whole-site audit in RankFix](https://rankfix.vrumo.in/#audit), our audit tool. It rates each issue by difficulty and impact.",
+        "To see every area of an audit applied to a single domain, read our [technical SEO audit of example.com](/blog/technical-seo-audit-guide), which works through 16 areas with 2025 benchmark data.",
       ], subsections: [
         { heading: "Copy this structure for your own report", paragraphs: [], list: [
           "Summary: overall situation and the top three to five actions",

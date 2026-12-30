@@ -13,6 +13,7 @@ import { absoluteUrl, articleSchema, buildMetadata, faqSchema } from "@/lib/seo"
 import { formatDate } from "@/lib/utils";
 import { TableOfContents, ShareButton, CitationBox } from "@/components/blog/ArticleTools.client";
 import { siteConfig } from "@/config/site";
+import type { CodeSnippet } from "@/types";
 
 const slugify = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 
@@ -57,6 +58,15 @@ function List({ items }: { items: string[] }) {
     <ul className="mt-5 space-y-2 border-l-2 border-lime pl-6">
       {items.map((li) => <li key={li}><Rich text={li} /></li>)}
     </ul>
+  );
+}
+
+function Code({ code }: { code: CodeSnippet }) {
+  return (
+    <figure className="mt-6 overflow-hidden rounded-2xl border border-line bg-ink-2">
+      {code.caption && <figcaption className="border-b border-line px-5 py-2.5 font-mono text-xs text-muted">{code.caption}</figcaption>}
+      <pre className="overflow-x-auto p-5 font-mono text-sm leading-relaxed text-white/90" tabIndex={0}><code>{code.text}</code></pre>
+    </figure>
   );
 }
 
@@ -157,11 +167,13 @@ export default async function BlogPostPage({ params }: Props) {
                   <section key={i}>
                     {block.heading && <h2 id={slugify(block.heading)} className="mb-4 scroll-mt-28 text-2xl font-semibold text-white sm:text-3xl">{block.heading}</h2>}
                     <Paras items={block.paragraphs} />
+                    {block.code && <Code code={block.code} />}
                     {block.list && <List items={block.list} />}
                     {block.subsections?.map((sub) => (
                       <div key={sub.heading} className="mt-8">
                         <h3 className="mb-3 text-xl font-semibold text-white">{sub.heading}</h3>
                         <Paras items={sub.paragraphs} />
+                        {sub.code && <Code code={sub.code} />}
                         {sub.list && <List items={sub.list} />}
                       </div>
                     ))}

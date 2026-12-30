@@ -79,6 +79,12 @@ export interface Testimonial {
   isSample: boolean;
 }
 
+export interface CodeSnippet {
+  /** Optional label above the snippet, e.g. "robots.txt (illustrative)". */
+  caption?: string;
+  text: string;
+}
+
 export interface BlogPost {
   slug: string;
   title: string;
@@ -99,7 +105,9 @@ export interface BlogPost {
     toc?: string;
     paragraphs: string[];
     list?: string[];
-    subsections?: { heading: string; paragraphs: string[]; list?: string[] }[];
+    /** Preformatted snippet (robots.txt, HTML tags, headers) shown after the paragraphs. */
+    code?: CodeSnippet;
+    subsections?: { heading: string; paragraphs: string[]; code?: CodeSnippet; list?: string[] }[];
     table?: { caption: string; head: string[]; rows: string[][] };
     timeline?: { date: string; title: string; text: string }[];
     stats?: { value: string; label: string }[];
